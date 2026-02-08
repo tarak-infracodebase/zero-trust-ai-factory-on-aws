@@ -171,7 +171,7 @@
       "id": "opensearch",
       "label": "OpenSearch",
       "subtitle": "Vector RAG",
-      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/elasticsearch-service.png",
+      "icon": "https://icon.icepanel.io/AWS/svg/Analytics/OpenSearch-Service.svg",
       "x": 750,
       "y": 90,
       "parentId": "vpc"
