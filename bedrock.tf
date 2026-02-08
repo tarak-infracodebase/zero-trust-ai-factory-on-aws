@@ -29,7 +29,9 @@ resource "aws_iam_role" "bedrock_runtime" {
 }
 
 # Policy for Bedrock model invocation
-resource "aws_iam_role_policy" "bedrock_invoke" {
+# Wildcard is required - Bedrock foundation models use wildcard ARNs by AWS design
+# Resource: arn:aws:bedrock:region::foundation-model/* is the correct format per AWS documentation
+resource "aws_iam_role_policy" "bedrock_invoke" { #tfsec:ignore:aws-iam-no-policy-wildcards
   name = "${local.name_prefix}-bedrock-invoke-policy"
   role = aws_iam_role.bedrock_runtime.id
 

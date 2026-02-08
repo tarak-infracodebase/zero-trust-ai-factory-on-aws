@@ -7,7 +7,7 @@
       "x": 880,
       "y": 300,
       "subtitle": "us-east-1",
-      "icon": "/icons/aws/compute/region.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/region.png",
       "type": "container",
       "width": 1520,
       "height": 990
@@ -18,7 +18,7 @@
       "x": 90,
       "y": 90,
       "subtitle": "10.0.0.0/16",
-      "icon": "/icons/aws/network/vpc.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/vpc.png",
       "type": "container",
       "width": 1340,
       "height": 810,
@@ -30,7 +30,7 @@
       "x": 90,
       "y": 90,
       "subtitle": "AI Workloads",
-      "icon": "/icons/aws/network/private-subnet.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/private-subnet.png",
       "type": "container",
       "width": 520,
       "height": 330,
@@ -42,7 +42,7 @@
       "x": 730,
       "y": 90,
       "subtitle": "PrivateLink",
-      "icon": "/icons/aws/network/private-subnet.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/private-subnet.png",
       "type": "container",
       "width": 520,
       "height": 630,
@@ -54,7 +54,7 @@
       "x": 90,
       "y": 90,
       "subtitle": "ML Platform",
-      "icon": "/icons/aws/ml/sagemaker.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
       "parentId": "private_subnet"
     },
     {
@@ -63,7 +63,7 @@
       "x": 310,
       "y": 90,
       "subtitle": "Vector Search",
-      "icon": "/icons/aws/analytics/opensearch.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/opensearch.png",
       "parentId": "private_subnet"
     },
     {
@@ -71,7 +71,7 @@
       "label": "Bedrock Endpoint",
       "x": 90,
       "y": 90,
-      "icon": "/icons/aws/network/privatelink.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
       "parentId": "endpoint_subnet"
     },
     {
@@ -79,7 +79,7 @@
       "label": "S3 Endpoint",
       "x": 310,
       "y": 90,
-      "icon": "/icons/aws/network/privatelink.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
       "parentId": "endpoint_subnet"
     },
     {
@@ -87,16 +87,16 @@
       "label": "DynamoDB Endpoint",
       "x": 135,
       "y": 390,
-      "icon": "/icons/aws/network/privatelink.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
       "parentId": "endpoint_subnet"
     },
     {
       "id": "s3",
       "label": "S3 Buckets",
-      "x": 1590,
+      "x": 2010,
       "y": 0,
       "subtitle": "Encrypted Storage",
-      "icon": "/icons/aws/storage/simple-storage-service-s3-bucket.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/simple-storage-service-s3-bucket.png"
     },
     {
       "id": "dynamodb",
@@ -104,7 +104,7 @@
       "x": 2520,
       "y": 0,
       "subtitle": "AI Metadata",
-      "icon": "/icons/aws/database/dynamodb.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png"
     },
     {
       "id": "bedrock",
@@ -112,7 +112,7 @@
       "x": 2740,
       "y": 0,
       "subtitle": "Foundation Models",
-      "icon": "/icons/aws/ml/bedrock.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/bedrock.png"
     },
     {
       "id": "kms",
@@ -120,7 +120,7 @@
       "x": 0,
       "y": 0,
       "subtitle": "Customer Keys",
-      "icon": "/icons/aws/security/key-management-service.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/key-management-service.png"
     },
     {
       "id": "cloudwatch",
@@ -128,7 +128,7 @@
       "x": 660,
       "y": 0,
       "subtitle": "Monitoring",
-      "icon": "/icons/aws/management/cloudwatch.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudwatch.png"
     },
     {
       "id": "cloudtrail",
@@ -136,7 +136,7 @@
       "x": 220,
       "y": 0,
       "subtitle": "Audit Logs",
-      "icon": "/icons/aws/management/cloudtrail.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudtrail.png"
     },
     {
       "id": "guardduty",
@@ -144,7 +144,7 @@
       "x": 440,
       "y": 0,
       "subtitle": "Threat Detection",
-      "icon": "/icons/aws/security/guardduty.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/guardduty.png"
     },
     {
       "id": "security_hub",
@@ -152,7 +152,7 @@
       "x": 2960,
       "y": 0,
       "subtitle": "Compliance",
-      "icon": "/icons/aws/security/security-hub.png"
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png"
     }
   ],
   "edges": [

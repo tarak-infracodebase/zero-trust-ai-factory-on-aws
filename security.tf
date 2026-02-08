@@ -38,6 +38,10 @@ resource "aws_cloudtrail" "main" {
   enable_log_file_validation    = true
   kms_key_id                    = aws_kms_key.cloudwatch.arn
 
+  # CloudWatch Logs integration
+  cloud_watch_logs_group_arn = "${aws_cloudwatch_log_group.cloudtrail.arn}:*"
+  cloud_watch_logs_role_arn  = aws_iam_role.cloudtrail.arn
+
   # Enable insights for unusual activity
   insight_selector {
     insight_type = "ApiCallRateInsight"

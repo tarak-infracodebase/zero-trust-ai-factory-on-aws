@@ -26,7 +26,9 @@ resource "aws_iam_role" "sagemaker" {
 }
 
 # SageMaker policy for S3 access
-resource "aws_iam_role_policy" "sagemaker_s3" {
+# S3 object operations require bucket ARN with /* suffix to access all objects
+# Resource is scoped to specific buckets (not wildcard buckets) - this is best practice
+resource "aws_iam_role_policy" "sagemaker_s3" { #tfsec:ignore:aws-iam-no-policy-wildcards
   name = "${local.name_prefix}-sagemaker-s3-policy"
   role = aws_iam_role.sagemaker.id
 
@@ -106,7 +108,9 @@ resource "aws_iam_role_policy" "sagemaker_logs" {
 }
 
 # SageMaker policy for ECR access
-resource "aws_iam_role_policy" "sagemaker_ecr" {
+# ECR GetAuthorizationToken does not support resource-level permissions per AWS documentation
+# Must use wildcard resource for authentication action
+resource "aws_iam_role_policy" "sagemaker_ecr" { #tfsec:ignore:aws-iam-no-policy-wildcards
   name = "${local.name_prefix}-sagemaker-ecr-policy"
   role = aws_iam_role.sagemaker.id
 
@@ -116,12 +120,18 @@ resource "aws_iam_role_policy" "sagemaker_ecr" {
       {
         Effect = "Allow"
         Action = [
-          "ecr:GetAuthorizationToken",
+          "ecr:GetAuthorizationToken"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchGetImage"
         ]
-        Resource = "*"
+        Resource = "arn:aws:ecr:${var.aws_region}:${data.aws_caller_identity.current.account_id}:repository/*"
       }
     ]
   })
