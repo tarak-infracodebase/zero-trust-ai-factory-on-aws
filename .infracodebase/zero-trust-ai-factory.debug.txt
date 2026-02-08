@@ -1,384 +1,32 @@
 # Debug Log - zero-trust-ai-factory.json
-# New request at 2026-02-08T11:59:00.406Z
+# New request at 2026-02-08T12:03:59.354Z
 ============================================================
 
-[2026-02-08T11:59:00.406Z] modify_diagram
+[2026-02-08T12:03:59.354Z] modify_diagram
 
 ## AGENT REASONING
-Complete redesign for horizontal layout: placing governance and security side-by-side at top, AI Factory below spanning full width, VPC organized horizontally with endpoints on left and services on right, reducing vertical spread significantly.
+Adding missing DynamoDB gateway endpoint to match the Terraform code in 11-vpc-endpoints.tf. The code has three gateway endpoints (S3 and DynamoDB) but the diagram only shows S3.
 
 ## AGENT INPUT
 {
   "nodes": [
     {
-      "id": "governance",
-      "x": 0,
-      "y": 0,
-      "width": 720,
-      "height": 380
-    },
-    {
-      "id": "aws_org",
-      "x": 90,
-      "y": 90
-    },
-    {
-      "id": "iam_sso",
+      "id": "ep_dynamodb",
       "x": 310,
-      "y": 90
-    },
-    {
-      "id": "scp",
-      "x": 530,
-      "y": 90
-    },
-    {
-      "id": "security",
-      "x": 820,
-      "y": 0,
-      "width": 720,
-      "height": 380
-    },
-    {
-      "id": "sec_hub",
-      "x": 90,
-      "y": 90
-    },
-    {
-      "id": "cloudtrail",
-      "x": 310,
-      "y": 90
-    },
-    {
-      "id": "guardduty",
-      "x": 530,
-      "y": 90
-    },
-    {
-      "id": "ai_factory",
-      "x": 0,
-      "y": 480,
-      "width": 1540,
-      "height": 680
-    },
-    {
-      "id": "iam_roles",
-      "x": 90,
-      "y": 90
-    },
-    {
-      "id": "kms_keys",
-      "x": 90,
-      "y": 390
-    },
-    {
-      "id": "vpc",
-      "x": 310,
-      "y": 90,
-      "width": 1140,
-      "height": 530
-    },
-    {
-      "id": "ep_bedrock",
-      "x": 90,
-      "y": 90
-    },
-    {
-      "id": "ep_sagemaker",
-      "x": 90,
       "y": 290
-    },
-    {
-      "id": "ep_s3",
-      "x": 310,
-      "y": 90
-    },
-    {
-      "id": "bedrock",
-      "x": 530,
-      "y": 90
-    },
-    {
-      "id": "sagemaker",
-      "x": 530,
-      "y": 290
-    },
-    {
-      "id": "opensearch",
-      "x": 750,
-      "y": 90
-    },
-    {
-      "id": "s3_data",
-      "x": 750,
-      "y": 290
-    },
-    {
-      "id": "dynamodb",
-      "x": 970,
-      "y": 90
     }
-  ],
-  "deleteNodeIds": [
-    "enterprise_control",
-    "aws_org",
-    "iam_center",
-    "scp",
-    "security_audit",
-    "security_account",
-    "sec_hub",
-    "audit_logs",
-    "threat_detect",
-    "ai_factory",
-    "control_services",
-    "iam_roles",
-    "kms_keys",
-    "vpc_zone",
-    "endpoints",
-    "ep_bedrock",
-    "ep_sagemaker",
-    "ep_s3",
-    "ai_execution",
-    "bedrock",
-    "sagemaker",
-    "opensearch",
-    "data_security",
-    "s3_encrypted",
-    "dynamodb"
   ],
   "edges": [
     {
-      "id": "e1",
-      "source": "governance",
-      "target": "ai_factory"
-    },
-    {
-      "id": "e2",
-      "source": "security",
-      "target": "ai_factory"
-    },
-    {
-      "id": "e3",
-      "source": "iam_roles",
-      "target": "bedrock"
-    },
-    {
-      "id": "e4",
-      "source": "kms_keys",
-      "target": "s3_data"
-    },
-    {
-      "id": "e5",
-      "source": "ep_bedrock",
-      "target": "bedrock"
-    },
-    {
-      "id": "e6",
-      "source": "ep_sagemaker",
-      "target": "sagemaker"
-    },
-    {
-      "id": "e7",
-      "source": "ep_s3",
-      "target": "s3_data"
-    },
-    {
-      "id": "e8",
-      "source": "bedrock",
-      "target": "s3_data"
-    },
-    {
-      "id": "e9",
-      "source": "sagemaker",
-      "target": "s3_data"
+      "id": "e10",
+      "source": "ep_dynamodb",
+      "target": "dynamodb"
     }
   ]
 }
 
 ## CURRENT STATE
-Nodes (20):
-  governance: rel(0, 0) abs(0, 0) [740x330]
-  aws_org: rel(90, 90) abs(90, 90) [120x150] parent=governance
-  iam_sso: rel(310, 90) abs(310, 90) [120x150] parent=governance
-  scp: rel(530, 90) abs(530, 90) [120x150] parent=governance
-  security: rel(820, 0) abs(820, 0) [740x330]
-  sec_hub: rel(90, 90) abs(910, 90) [120x150] parent=security
-  cloudtrail: rel(310, 90) abs(1130, 90) [120x150] parent=security
-  guardduty: rel(530, 90) abs(1350, 90) [120x150] parent=security
-  ai_factory: rel(0, 480) abs(0, 480) [1580x710]
-  iam_roles: rel(90, 90) abs(90, 570) [120x150] parent=ai_factory
-  kms_keys: rel(90, 390) abs(90, 870) [120x150] parent=ai_factory
-  vpc: rel(310, 90) abs(310, 570) [1180x530] parent=ai_factory
-  ep_bedrock: rel(90, 90) abs(400, 660) [120x150] parent=vpc
-  ep_sagemaker: rel(90, 290) abs(400, 860) [120x150] parent=vpc
-  ep_s3: rel(310, 90) abs(620, 660) [120x150] parent=vpc
-  bedrock: rel(530, 90) abs(840, 660) [120x150] parent=vpc
-  sagemaker: rel(530, 290) abs(840, 860) [120x150] parent=vpc
-  opensearch: rel(750, 90) abs(1060, 660) [120x150] parent=vpc
-  s3_data: rel(750, 290) abs(1060, 860) [120x150] parent=vpc
-  dynamodb: rel(970, 90) abs(1280, 660) [120x150] parent=vpc
-
-Edges (9):
-  e1: governance -> ai_factory
-  e2: security -> ai_factory
-  e3: iam_roles -> bedrock
-  e4: kms_keys -> s3_data
-  e5: ep_bedrock -> bedrock
-  e6: ep_sagemaker -> sagemaker
-  e7: ep_s3 -> s3_data
-  e8: bedrock -> s3_data
-  e9: sagemaker -> s3_data
-
-## VALIDATION SUMMARY
-Status: 4 errors, 4 warnings
-
-## RESPONSE SENT TO AGENT
-```
-## Diagram Modified: zero-trust-ai-factory.json
-
-**Changes:**
-- Deleted node 'enterprise_control'
-- Deleted node 'aws_org'
-- Deleted node 'iam_center'
-- Deleted node 'scp'
-- Deleted node 'security_audit'
-- Deleted node 'security_account'
-- Deleted node 'sec_hub'
-- Deleted node 'audit_logs'
-- Deleted node 'threat_detect'
-- Deleted node 'ai_factory'
-- Deleted node 'control_services'
-- Deleted node 'iam_roles'
-- Deleted node 'kms_keys'
-- Deleted node 'vpc_zone'
-- Deleted node 'endpoints'
-- Deleted node 'ep_bedrock'
-- Deleted node 'ep_sagemaker'
-- Deleted node 'ep_s3'
-- Deleted node 'ai_execution'
-- Deleted node 'bedrock'
-- Deleted node 'sagemaker'
-- Deleted node 'opensearch'
-- Deleted node 'data_security'
-- Deleted node 's3_encrypted'
-- Deleted node 'dynamodb'
-- Created node 'governance'
-- Created node 'aws_org'
-- Created node 'iam_sso'
-- Created node 'scp'
-- Created node 'security'
-- Created node 'sec_hub'
-- Created node 'cloudtrail'
-- Created node 'guardduty'
-- Created node 'ai_factory'
-- Created node 'iam_roles'
-- Created node 'kms_keys'
-- Created node 'vpc'
-- Created node 'ep_bedrock'
-- Created node 'ep_sagemaker'
-- Created node 'ep_s3'
-- Created node 'bedrock'
-- Created node 'sagemaker'
-- Created node 'opensearch'
-- Created node 's3_data'
-- Created node 'dynamodb'
-- Created edge 'e1'
-- Created edge 'e2'
-- Created edge 'e3'
-- Created edge 'e4'
-- Created edge 'e5'
-- Created edge 'e6'
-- Created edge 'e7'
-- Created edge 'e8'
-- Created edge 'e9'
-- Auto-resized containers: vpc, governance, security, ai_factory
-
-### Current State (20 nodes, 9 edges)
-
-**Root Nodes:**
-- governance: (0, 0) [740x330]
-- ai_factory: (0, 480) [1580x710]
-- security: (820, 0) [740x330]
-
-**Child Nodes (relative → absolute):**
-In governance:
-  - aws_org: (90, 90) → abs (90, 90)
-  - iam_sso: (310, 90) → abs (310, 90)
-  - scp: (530, 90) → abs (530, 90)
-In security:
-  - sec_hub: (90, 90) → abs (910, 90)
-  - cloudtrail: (310, 90) → abs (1130, 90)
-  - guardduty: (530, 90) → abs (1350, 90)
-In ai_factory:
-  - iam_roles: (90, 90) → abs (90, 570)
-  - kms_keys: (90, 390) → abs (90, 870)
-  - vpc: (310, 90) → abs (310, 570) [1180x530]
-In vpc:
-  - ep_bedrock: (90, 90) → abs (400, 660)
-  - ep_sagemaker: (90, 290) → abs (400, 860)
-  - ep_s3: (310, 90) → abs (620, 660)
-  - bedrock: (530, 90) → abs (840, 660)
-  - sagemaker: (530, 290) → abs (840, 860)
-  - opensearch: (750, 90) → abs (1060, 660)
-  - s3_data: (750, 290) → abs (1060, 860)
-  - dynamodb: (970, 90) → abs (1280, 660)
-
-**Edges:**
-- e1: governance → ai_factory "Policy Enforcement"
-- e2: security → ai_factory "Continuous Audit"
-- e3: iam_roles → bedrock "Identity Verify"
-- e4: kms_keys → s3_data "Encrypt"
-- e5: ep_bedrock → bedrock "Private"
-- e6: ep_sagemaker → sagemaker "Private"
-- e7: ep_s3 → s3_data "Private"
-- e8: bedrock → s3_data "Read"
-- e9: sagemaker → s3_data "I/O"
-
-### Errors
-- 'governance' and 'security' are only 80px apart (need 100px). Move 'security' to x=840 (+20 from current 820)
-- 'ep_bedrock' and 'ep_sagemaker' are only 50px apart (need 100px). Move 'ep_sagemaker' to y=340 (+50 from current 290)
-- 'bedrock' and 'sagemaker' are only 50px apart (need 100px). Move 'sagemaker' to y=340 (+50 from current 290)
-- 'opensearch' and 's3_data' are only 50px apart (need 100px). Move 's3_data' to y=340 (+50 from current 290)
-
----
-**4 errors** — fix errors first
-
-**Look at the diagram image above.** Each error message tells you exactly where to move the node. Follow those suggestions to fix all errors in one call.
-
-
-✓ Saved to 'zero-trust-ai-factory.json' (8 issues to fix)
-```
-
-============================================================
-[2026-02-08T11:59:08.099Z] modify_diagram
-
-## AGENT REASONING
-Fixing spacing errors: moving security container 20px right for proper gap from governance, and adjusting vertical spacing between endpoint/service pairs to meet 100px minimum spacing requirement.
-
-## AGENT INPUT
-{
-  "nodes": [
-    {
-      "id": "security",
-      "x": 840
-    },
-    {
-      "id": "ep_sagemaker",
-      "y": 340
-    },
-    {
-      "id": "sagemaker",
-      "y": 340
-    },
-    {
-      "id": "s3_data",
-      "y": 340
-    }
-  ]
-}
-
-## CURRENT STATE
-Nodes (20):
+Nodes (21):
   governance: rel(0, 0) abs(0, 0) [740x330]
   aws_org: rel(90, 90) abs(90, 90) [120x150] parent=governance
   iam_sso: rel(310, 90) abs(310, 90) [120x150] parent=governance
@@ -388,8 +36,8 @@ Nodes (20):
   cloudtrail: rel(310, 90) abs(1150, 90) [120x150] parent=security
   guardduty: rel(530, 90) abs(1370, 90) [120x150] parent=security
   ai_factory: rel(0, 480) abs(0, 480) [1580x760]
-  iam_roles: rel(90, 90) abs(90, 570) [120x150] parent=ai_factory
-  kms_keys: rel(90, 390) abs(90, 870) [120x150] parent=ai_factory
+  iam_roles: rel(90, 180) abs(90, 660) [120x150] parent=ai_factory
+  kms_keys: rel(90, 430) abs(90, 910) [120x150] parent=ai_factory
   vpc: rel(310, 90) abs(310, 570) [1180x580] parent=ai_factory
   ep_bedrock: rel(90, 90) abs(400, 660) [120x150] parent=vpc
   ep_sagemaker: rel(90, 340) abs(400, 910) [120x150] parent=vpc
@@ -399,8 +47,9 @@ Nodes (20):
   opensearch: rel(750, 90) abs(1060, 660) [120x150] parent=vpc
   s3_data: rel(750, 340) abs(1060, 910) [120x150] parent=vpc
   dynamodb: rel(970, 90) abs(1280, 660) [120x150] parent=vpc
+  ep_dynamodb: rel(310, 290) abs(620, 860) [120x150] parent=vpc
 
-Edges (9):
+Edges (10):
   e1: governance -> ai_factory
   e2: security -> ai_factory
   e3: iam_roles -> bedrock
@@ -410,23 +59,20 @@ Edges (9):
   e7: ep_s3 -> s3_data
   e8: bedrock -> s3_data
   e9: sagemaker -> s3_data
+  e10: ep_dynamodb -> dynamodb
 
 ## VALIDATION SUMMARY
-Status: 0 errors, 5 warnings
+Status: 1 errors, 5 warnings
 
 ## RESPONSE SENT TO AGENT
 ```
 ## Diagram Modified: zero-trust-ai-factory.json
 
 **Changes:**
-- Updated node 'security'
-- Updated node 'ep_sagemaker'
-- Updated node 'sagemaker'
-- Updated node 's3_data'
-- Auto-resized containers: vpc, ai_factory
-- **Alignment check needed**: Container resize may have shifted internal nodes. Verify alignment with external nodes: 'governance', 'security'
+- Created node 'ep_dynamodb'
+- Created edge 'e10'
 
-### Current State (20 nodes, 9 edges)
+### Current State (21 nodes, 10 edges)
 
 **Root Nodes:**
 - governance: (0, 0) [740x330]
@@ -443,13 +89,14 @@ In security:
   - cloudtrail: (310, 90) → abs (1150, 90)
   - guardduty: (530, 90) → abs (1370, 90)
 In ai_factory:
-  - iam_roles: (90, 90) → abs (90, 570)
-  - kms_keys: (90, 390) → abs (90, 870)
+  - iam_roles: (90, 180) → abs (90, 660)
+  - kms_keys: (90, 430) → abs (90, 910)
   - vpc: (310, 90) → abs (310, 570) [1180x580]
 In vpc:
   - ep_bedrock: (90, 90) → abs (400, 660)
   - ep_sagemaker: (90, 340) → abs (400, 910)
   - ep_s3: (310, 90) → abs (620, 660)
+  - ep_dynamodb: (310, 290) → abs (620, 860)
   - bedrock: (530, 90) → abs (840, 660)
   - sagemaker: (530, 340) → abs (840, 910)
   - opensearch: (750, 90) → abs (1060, 660)
@@ -466,72 +113,128 @@ In vpc:
 - e7: ep_s3 → s3_data "Private"
 - e8: bedrock → s3_data "Read"
 - e9: sagemaker → s3_data "I/O"
+- e10: ep_dynamodb → dynamodb "Private"
+
+### Errors
+- 'ep_s3' and 'ep_dynamodb' are only 50px apart (need 100px). Move 'ep_dynamodb' to y=340 (+50 from current 290)
+
+---
+**1 error** — fix errors first
+
+**Look at the diagram image above.** Each error message tells you exactly where to move the node. Follow those suggestions to fix all errors in one call.
+
+
+✓ Saved to 'zero-trust-ai-factory.json' (6 issues to fix)
+```
+
+============================================================
+[2026-02-08T12:04:07.960Z] modify_diagram
+
+## AGENT REASONING
+Fixing spacing error: moving DynamoDB Gateway endpoint to y=340 to maintain 100px minimum spacing from S3 Gateway endpoint.
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "ep_dynamodb",
+      "y": 340
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (21):
+  governance: rel(0, 0) abs(0, 0) [740x330]
+  aws_org: rel(90, 90) abs(90, 90) [120x150] parent=governance
+  iam_sso: rel(310, 90) abs(310, 90) [120x150] parent=governance
+  scp: rel(530, 90) abs(530, 90) [120x150] parent=governance
+  security: rel(840, 0) abs(840, 0) [740x330]
+  sec_hub: rel(90, 90) abs(930, 90) [120x150] parent=security
+  cloudtrail: rel(310, 90) abs(1150, 90) [120x150] parent=security
+  guardduty: rel(530, 90) abs(1370, 90) [120x150] parent=security
+  ai_factory: rel(0, 480) abs(0, 480) [1580x760]
+  iam_roles: rel(90, 180) abs(90, 660) [120x150] parent=ai_factory
+  kms_keys: rel(90, 430) abs(90, 910) [120x150] parent=ai_factory
+  vpc: rel(310, 90) abs(310, 570) [1180x580] parent=ai_factory
+  ep_bedrock: rel(90, 90) abs(400, 660) [120x150] parent=vpc
+  ep_sagemaker: rel(90, 340) abs(400, 910) [120x150] parent=vpc
+  ep_s3: rel(310, 90) abs(620, 660) [120x150] parent=vpc
+  bedrock: rel(530, 90) abs(840, 660) [120x150] parent=vpc
+  sagemaker: rel(530, 340) abs(840, 910) [120x150] parent=vpc
+  opensearch: rel(750, 90) abs(1060, 660) [120x150] parent=vpc
+  s3_data: rel(750, 340) abs(1060, 910) [120x150] parent=vpc
+  dynamodb: rel(970, 90) abs(1280, 660) [120x150] parent=vpc
+  ep_dynamodb: rel(310, 340) abs(620, 910) [120x150] parent=vpc
+
+Edges (10):
+  e1: governance -> ai_factory
+  e2: security -> ai_factory
+  e3: iam_roles -> bedrock
+  e4: kms_keys -> s3_data
+  e5: ep_bedrock -> bedrock
+  e6: ep_sagemaker -> sagemaker
+  e7: ep_s3 -> s3_data
+  e8: bedrock -> s3_data
+  e9: sagemaker -> s3_data
+  e10: ep_dynamodb -> dynamodb
+
+## VALIDATION SUMMARY
+Status: 0 errors, 5 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: zero-trust-ai-factory.json
+
+**Changes:**
+- Updated node 'ep_dynamodb'
+
+### Current State (21 nodes, 10 edges)
+
+**Root Nodes:**
+- governance: (0, 0) [740x330]
+- ai_factory: (0, 480) [1580x760]
+- security: (840, 0) [740x330]
+
+**Child Nodes (relative → absolute):**
+In governance:
+  - aws_org: (90, 90) → abs (90, 90)
+  - iam_sso: (310, 90) → abs (310, 90)
+  - scp: (530, 90) → abs (530, 90)
+In security:
+  - sec_hub: (90, 90) → abs (930, 90)
+  - cloudtrail: (310, 90) → abs (1150, 90)
+  - guardduty: (530, 90) → abs (1370, 90)
+In ai_factory:
+  - iam_roles: (90, 180) → abs (90, 660)
+  - kms_keys: (90, 430) → abs (90, 910)
+  - vpc: (310, 90) → abs (310, 570) [1180x580]
+In vpc:
+  - ep_bedrock: (90, 90) → abs (400, 660)
+  - ep_sagemaker: (90, 340) → abs (400, 910)
+  - ep_s3: (310, 90) → abs (620, 660)
+  - ep_dynamodb: (310, 340) → abs (620, 910)
+  - bedrock: (530, 90) → abs (840, 660)
+  - sagemaker: (530, 340) → abs (840, 910)
+  - opensearch: (750, 90) → abs (1060, 660)
+  - s3_data: (750, 340) → abs (1060, 910)
+  - dynamodb: (970, 90) → abs (1280, 660)
+
+**Edges:**
+- e1: governance → ai_factory "Policy Enforcement"
+- e2: security → ai_factory "Continuous Audit"
+- e3: iam_roles → bedrock "Identity Verify"
+- e4: kms_keys → s3_data "Encrypt"
+- e5: ep_bedrock → bedrock "Private"
+- e6: ep_sagemaker → sagemaker "Private"
+- e7: ep_s3 → s3_data "Private"
+- e8: bedrock → s3_data "Read"
+- e9: sagemaker → s3_data "I/O"
+- e10: ep_dynamodb → dynamodb "Private"
 
 ---
 **Layout valid** — no errors
 
 
 ✓ Saved to 'zero-trust-ai-factory.json' (5 issues to fix)
-```
-
-============================================================
-[2026-02-08T11:59:12.576Z] review_diagram
-
-## QUALITY REVIEW
-Score: 75/110 (68% — Fair)
-Complexity: medium with 20 nodes and 9 edges
-Target: 88/110 (80%)
-
-  Edge Straightness: 8/25 — 3/9 edges (33%) are perfectly straight (axis-aligned)
-  Edge Crossings: 5/15 — 6 crossings out of 9 edges (66.7% rate)
-  Edge-Node Overlap: 7/15 — 5 overlaps out of 9 edges (55.6% rate)
-  Container Correctness: 15/15 — All containers have children
-  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
-  Node/Container Overlap: 15/15 — No overlapping nodes or containers
-  Composition: 10/10 — Good aspect ratio 1.3:1
-
-Actionable Suggestions (9):
-  1. Edge 'governance' → 'ai_factory' ("Policy Enforcement") is diagonal. Move 'governance' to x=210 and 'ai_factory' to x=-210 to align vertically.
-  2. Edge 'security' → 'ai_factory' ("Continuous Audit") is diagonal. Move 'security' to x=630 and 'ai_factory' to x=210 to align vertically.
-  3. Edge 'iam_roles' → 'bedrock' ("Identity Verify") is diagonal. Move 'iam_roles' to y=135 and 'bedrock' to y=45 to align horizontally.
-  4. Edge 'ep_s3' → 's3_data' ("Private") is diagonal. Move 'ep_s3' to y=215 and 's3_data' to y=215 to align horizontally.
-  5. Edge 'bedrock' → 's3_data' ("Read") is diagonal. Move 'bedrock' to x=640 and 's3_data' to x=640 to align vertically.
-  6. Edge 'governance' → 'ai_factory' crosses 'iam_roles' → 'bedrock'. Rearrange nodes to eliminate this crossing.
-  7. Edge 'governance' → 'ai_factory' crosses 'ep_bedrock' → 'bedrock'. Rearrange nodes to eliminate this crossing.
-  8. Edge 'governance' → 'ai_factory' crosses 'ep_s3' → 's3_data'. Rearrange nodes to eliminate this crossing.
-  9. Spacing is inconsistent: gaps range from 50px to 762px (CV=0.80). Aim for uniform spacing between siblings.
-
-## RESPONSE SENT TO AGENT
-```
-## Diagram Quality Review: Zero Trust AI Factory - AWS Reference Architecture
-
-**Score: 75/110 (68% — Fair)**
-
-**Complexity:** medium with 20 nodes and 9 edges
-**Target Score:** 88/110 (80%)
-
-| Check | Score | Reason | Weight |
-|-------|-------|--------|--------|
-| Edge Straightness | 8/25 | 3/9 edges (33%) are perfectly straight (axis-aligned) | 25% |
-| Edge Crossings | 5/15 | 6 crossings out of 9 edges (66.7% rate) | 15% |
-| Edge-Node Overlap | 7/15 | 5 overlaps out of 9 edges (55.6% rate) | 15% |
-| Container Correctness | 15/15 | All containers have children | 15% |
-| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
-| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
-| Composition | 10/10 | Good aspect ratio 1.3:1 | 10% |
-
-### Actionable Suggestions (9)
-
-1. Edge 'governance' → 'ai_factory' ("Policy Enforcement") is diagonal. Move 'governance' to x=210 and 'ai_factory' to x=-210 to align vertically.
-2. Edge 'security' → 'ai_factory' ("Continuous Audit") is diagonal. Move 'security' to x=630 and 'ai_factory' to x=210 to align vertically.
-3. Edge 'iam_roles' → 'bedrock' ("Identity Verify") is diagonal. Move 'iam_roles' to y=135 and 'bedrock' to y=45 to align horizontally.
-4. Edge 'ep_s3' → 's3_data' ("Private") is diagonal. Move 'ep_s3' to y=215 and 's3_data' to y=215 to align horizontally.
-5. Edge 'bedrock' → 's3_data' ("Read") is diagonal. Move 'bedrock' to x=640 and 's3_data' to x=640 to align vertically.
-6. Edge 'governance' → 'ai_factory' crosses 'iam_roles' → 'bedrock'. Rearrange nodes to eliminate this crossing.
-7. Edge 'governance' → 'ai_factory' crosses 'ep_bedrock' → 'bedrock'. Rearrange nodes to eliminate this crossing.
-8. Edge 'governance' → 'ai_factory' crosses 'ep_s3' → 's3_data'. Rearrange nodes to eliminate this crossing.
-9. Spacing is inconsistent: gaps range from 50px to 762px (CV=0.80). Aim for uniform spacing between siblings.
-
-**Action needed:** Score (75) is 13 points below target (88) for medium diagrams. Fix the top suggestions above before finalizing.
-
 ```

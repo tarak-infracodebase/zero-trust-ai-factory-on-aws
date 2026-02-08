@@ -43,11 +43,11 @@
     {
       "id": "security",
       "label": "SECURITY & COMPLIANCE",
-      "x": 840,
-      "y": 0,
       "subtitle": "Security Hub • CloudTrail • GuardDuty",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
       "type": "container",
+      "x": 840,
+      "y": 0,
       "width": 740,
       "height": 330,
       "borderStyle": "dashed"
@@ -134,10 +134,10 @@
     {
       "id": "ep_sagemaker",
       "label": "SageMaker Endpoint",
-      "x": 90,
-      "y": 340,
       "subtitle": "PrivateLink",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
+      "x": 90,
+      "y": 340,
       "parentId": "vpc"
     },
     {
@@ -161,10 +161,10 @@
     {
       "id": "sagemaker",
       "label": "SageMaker",
-      "x": 530,
-      "y": 340,
       "subtitle": "Training",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
+      "x": 530,
+      "y": 340,
       "parentId": "vpc"
     },
     {
@@ -179,10 +179,10 @@
     {
       "id": "s3_data",
       "label": "S3 Buckets",
-      "x": 750,
-      "y": 340,
       "subtitle": "SSE-KMS",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/simple-storage-service-s3.png",
+      "x": 750,
+      "y": 340,
       "parentId": "vpc"
     },
     {
@@ -192,6 +192,15 @@
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
       "x": 970,
       "y": 90,
+      "parentId": "vpc"
+    },
+    {
+      "id": "ep_dynamodb",
+      "label": "DynamoDB Gateway",
+      "x": 310,
+      "y": 340,
+      "subtitle": "Private",
+      "icon": "/icons/aws/network/privatelink.png",
       "parentId": "vpc"
     }
   ],
@@ -257,6 +266,12 @@
       "target": "s3_data",
       "label": "I/O",
       "color": "green"
+    },
+    {
+      "id": "e10",
+      "source": "ep_dynamodb",
+      "target": "dynamodb",
+      "label": "Private"
     }
   ],
   "legend": {
