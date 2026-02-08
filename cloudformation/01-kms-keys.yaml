@@ -1,0 +1,301 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Zero Trust AI Factory - KMS Customer-Managed Keys'
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: 'ai-factory'
+    Description: 'Project name used in resource naming'
+
+  Environment:
+    Type: String
+    Default: 'prod'
+    Description: 'Environment name (dev, staging, prod)'
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+
+  EnableKeyRotation:
+    Type: String
+    Default: 'true'
+    Description: 'Enable automatic key rotation'
+    AllowedValues:
+      - 'true'
+      - 'false'
+
+Resources:
+  # KMS Key for S3 Encryption
+  S3EncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub '${ProjectName}-${Environment} - S3 encryption key'
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Enable IAM policies
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: Allow S3 to use the key
+            Effect: Allow
+            Principal:
+              Service: s3.amazonaws.com
+            Action:
+              - 'kms:Decrypt'
+              - 'kms:GenerateDataKey'
+            Resource: '*'
+      EnableKeyRotation: !Ref EnableKeyRotation
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-s3-key'
+        - Key: Purpose
+          Value: S3Encryption
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  S3EncryptionKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub 'alias/${ProjectName}-${Environment}-s3'
+      TargetKeyId: !Ref S3EncryptionKey
+
+  # KMS Key for DynamoDB Encryption
+  DynamoDBEncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub '${ProjectName}-${Environment} - DynamoDB encryption key'
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Enable IAM policies
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: Allow DynamoDB to use the key
+            Effect: Allow
+            Principal:
+              Service: dynamodb.amazonaws.com
+            Action:
+              - 'kms:Decrypt'
+              - 'kms:DescribeKey'
+              - 'kms:CreateGrant'
+            Resource: '*'
+            Condition:
+              StringEquals:
+                'kms:ViaService': !Sub 'dynamodb.${AWS::Region}.amazonaws.com'
+      EnableKeyRotation: !Ref EnableKeyRotation
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-dynamodb-key'
+        - Key: Purpose
+          Value: DynamoDBEncryption
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  DynamoDBEncryptionKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub 'alias/${ProjectName}-${Environment}-dynamodb'
+      TargetKeyId: !Ref DynamoDBEncryptionKey
+
+  # KMS Key for CloudWatch Logs Encryption
+  CloudWatchEncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub '${ProjectName}-${Environment} - CloudWatch Logs encryption key'
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Enable IAM policies
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: Allow CloudWatch Logs
+            Effect: Allow
+            Principal:
+              Service: !Sub 'logs.${AWS::Region}.amazonaws.com'
+            Action:
+              - 'kms:Encrypt'
+              - 'kms:Decrypt'
+              - 'kms:ReEncrypt*'
+              - 'kms:GenerateDataKey*'
+              - 'kms:CreateGrant'
+              - 'kms:DescribeKey'
+            Resource: '*'
+            Condition:
+              ArnLike:
+                'kms:EncryptionContext:aws:logs:arn': !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:*'
+      EnableKeyRotation: !Ref EnableKeyRotation
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-cloudwatch-key'
+        - Key: Purpose
+          Value: CloudWatchEncryption
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  CloudWatchEncryptionKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub 'alias/${ProjectName}-${Environment}-cloudwatch'
+      TargetKeyId: !Ref CloudWatchEncryptionKey
+
+  # KMS Key for OpenSearch Encryption
+  OpenSearchEncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub '${ProjectName}-${Environment} - OpenSearch encryption key'
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Enable IAM policies
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: Allow OpenSearch to use the key
+            Effect: Allow
+            Principal:
+              Service: es.amazonaws.com
+            Action:
+              - 'kms:Decrypt'
+              - 'kms:DescribeKey'
+              - 'kms:CreateGrant'
+            Resource: '*'
+            Condition:
+              StringEquals:
+                'kms:ViaService': !Sub 'es.${AWS::Region}.amazonaws.com'
+      EnableKeyRotation: !Ref EnableKeyRotation
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-opensearch-key'
+        - Key: Purpose
+          Value: OpenSearchEncryption
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  OpenSearchEncryptionKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub 'alias/${ProjectName}-${Environment}-opensearch'
+      TargetKeyId: !Ref OpenSearchEncryptionKey
+
+  # KMS Key for SageMaker Encryption
+  SageMakerEncryptionKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub '${ProjectName}-${Environment} - SageMaker encryption key'
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: Enable IAM policies
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: Allow SageMaker to use the key
+            Effect: Allow
+            Principal:
+              Service: sagemaker.amazonaws.com
+            Action:
+              - 'kms:Decrypt'
+              - 'kms:DescribeKey'
+              - 'kms:CreateGrant'
+            Resource: '*'
+            Condition:
+              StringEquals:
+                'kms:ViaService': !Sub 'sagemaker.${AWS::Region}.amazonaws.com'
+      EnableKeyRotation: !Ref EnableKeyRotation
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-sagemaker-key'
+        - Key: Purpose
+          Value: SageMakerEncryption
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  SageMakerEncryptionKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub 'alias/${ProjectName}-${Environment}-sagemaker'
+      TargetKeyId: !Ref SageMakerEncryptionKey
+
+Outputs:
+  S3KeyId:
+    Description: 'KMS Key ID for S3 encryption'
+    Value: !Ref S3EncryptionKey
+    Export:
+      Name: !Sub '${AWS::StackName}-S3KeyId'
+
+  S3KeyArn:
+    Description: 'KMS Key ARN for S3 encryption'
+    Value: !GetAtt S3EncryptionKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-S3KeyArn'
+
+  DynamoDBKeyId:
+    Description: 'KMS Key ID for DynamoDB encryption'
+    Value: !Ref DynamoDBEncryptionKey
+    Export:
+      Name: !Sub '${AWS::StackName}-DynamoDBKeyId'
+
+  DynamoDBKeyArn:
+    Description: 'KMS Key ARN for DynamoDB encryption'
+    Value: !GetAtt DynamoDBEncryptionKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-DynamoDBKeyArn'
+
+  CloudWatchKeyId:
+    Description: 'KMS Key ID for CloudWatch Logs encryption'
+    Value: !Ref CloudWatchEncryptionKey
+    Export:
+      Name: !Sub '${AWS::StackName}-CloudWatchKeyId'
+
+  CloudWatchKeyArn:
+    Description: 'KMS Key ARN for CloudWatch Logs encryption'
+    Value: !GetAtt CloudWatchEncryptionKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-CloudWatchKeyArn'
+
+  OpenSearchKeyId:
+    Description: 'KMS Key ID for OpenSearch encryption'
+    Value: !Ref OpenSearchEncryptionKey
+    Export:
+      Name: !Sub '${AWS::StackName}-OpenSearchKeyId'
+
+  OpenSearchKeyArn:
+    Description: 'KMS Key ARN for OpenSearch encryption'
+    Value: !GetAtt OpenSearchEncryptionKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-OpenSearchKeyArn'
+
+  SageMakerKeyId:
+    Description: 'KMS Key ID for SageMaker encryption'
+    Value: !Ref SageMakerEncryptionKey
+    Export:
+      Name: !Sub '${AWS::StackName}-SageMakerKeyId'
+
+  SageMakerKeyArn:
+    Description: 'KMS Key ARN for SageMaker encryption'
+    Value: !GetAtt SageMakerEncryptionKey.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-SageMakerKeyArn'

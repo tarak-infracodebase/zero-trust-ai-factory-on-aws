@@ -28,9 +28,10 @@ resource "aws_internet_gateway" "main" {
 resource "aws_subnet" "private" {
   count = length(local.private_subnet_cidrs)
 
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = local.private_subnet_cidrs[count.index]
-  availability_zone = local.availability_zones[count.index]
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = local.private_subnet_cidrs[count.index]
+  availability_zone       = local.availability_zones[count.index]
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${local.name_prefix}-private-subnet-${count.index + 1}"
@@ -62,9 +63,10 @@ resource "aws_route_table_association" "private" {
 resource "aws_subnet" "endpoint" {
   count = length(local.endpoint_subnet_cidrs)
 
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = local.endpoint_subnet_cidrs[count.index]
-  availability_zone = local.availability_zones[count.index]
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = local.endpoint_subnet_cidrs[count.index]
+  availability_zone       = local.availability_zones[count.index]
+  map_public_ip_on_launch = false
 
   tags = {
     Name = "${local.name_prefix}-endpoint-subnet-${count.index + 1}"
@@ -105,14 +107,7 @@ resource "aws_security_group" "vpc_endpoints" {
     cidr_blocks = local.private_subnet_cidrs
   }
 
-  # Deny all outbound by default (endpoints don't need egress)
-  egress {
-    description = "Deny all outbound"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = []
-  }
+  # No egress rules - deny all outbound by default (endpoints don't need egress)
 
   tags = {
     Name = "${local.name_prefix}-vpc-endpoints-sg"

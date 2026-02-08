@@ -1,0 +1,407 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Zero Trust AI Factory - Network Infrastructure (VPC, Subnets, Security Groups)'
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: 'ai-factory'
+    Description: 'Project name used in resource naming'
+
+  Environment:
+    Type: String
+    Default: 'prod'
+    Description: 'Environment name'
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+
+  VpcCIDR:
+    Type: String
+    Default: '10.0.0.0/16'
+    Description: 'CIDR block for VPC'
+
+  CloudWatchKeyArn:
+    Type: String
+    Description: 'ARN of the CloudWatch encryption key from KMS stack'
+
+  LogRetentionDays:
+    Type: Number
+    Default: 30
+    Description: 'CloudWatch log retention in days'
+
+Resources:
+  #==========================================
+  # VPC
+  #==========================================
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCIDR
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-vpc'
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Environment
+          Value: !Ref Environment
+
+  # Restrict default security group
+  DefaultSecurityGroupRestriction:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Restricted default security group - deny all traffic'
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-default-sg-restricted'
+
+  #==========================================
+  # Internet Gateway
+  #==========================================
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-igw'
+
+  VPCGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  #==========================================
+  # Private Subnets (AI Workloads)
+  #==========================================
+  PrivateSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [0, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-subnet-1'
+        - Key: Tier
+          Value: Private
+
+  PrivateSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [1, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-subnet-2'
+        - Key: Tier
+          Value: Private
+
+  PrivateSubnet3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [2, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [2, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-subnet-3'
+        - Key: Tier
+          Value: Private
+
+  PrivateRouteTable1:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-rt-1'
+
+  PrivateRouteTable2:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-rt-2'
+
+  PrivateRouteTable3:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-private-rt-3'
+
+  PrivateSubnetRouteTableAssociation1:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet1
+      RouteTableId: !Ref PrivateRouteTable1
+
+  PrivateSubnetRouteTableAssociation2:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet2
+      RouteTableId: !Ref PrivateRouteTable2
+
+  PrivateSubnetRouteTableAssociation3:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet3
+      RouteTableId: !Ref PrivateRouteTable3
+
+  #==========================================
+  # VPC Endpoint Subnets
+  #==========================================
+  EndpointSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [3, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-endpoint-subnet-1'
+        - Key: Tier
+          Value: Endpoint
+
+  EndpointSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [4, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-endpoint-subnet-2'
+        - Key: Tier
+          Value: Endpoint
+
+  EndpointSubnet3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      CidrBlock: !Select [5, !Cidr [!Ref VpcCIDR, 6, 12]]
+      AvailabilityZone: !Select [2, !GetAZs '']
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-endpoint-subnet-3'
+        - Key: Tier
+          Value: Endpoint
+
+  EndpointRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-endpoint-rt'
+
+  EndpointSubnetRouteTableAssociation1:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref EndpointSubnet1
+      RouteTableId: !Ref EndpointRouteTable
+
+  EndpointSubnetRouteTableAssociation2:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref EndpointSubnet2
+      RouteTableId: !Ref EndpointRouteTable
+
+  EndpointSubnetRouteTableAssociation3:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref EndpointSubnet3
+      RouteTableId: !Ref EndpointRouteTable
+
+  #==========================================
+  # Security Groups
+  #==========================================
+  VPCEndpointsSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${ProjectName}-${Environment}-vpc-endpoints-sg'
+      GroupDescription: 'Security group for VPC endpoints - deny by default'
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: !Select [0, !Cidr [!Ref VpcCIDR, 6, 12]]
+          Description: 'HTTPS from private subnet 1'
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: !Select [1, !Cidr [!Ref VpcCIDR, 6, 12]]
+          Description: 'HTTPS from private subnet 2'
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: !Select [2, !Cidr [!Ref VpcCIDR, 6, 12]]
+          Description: 'HTTPS from private subnet 3'
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-vpc-endpoints-sg'
+
+  AIWorkloadsSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${ProjectName}-${Environment}-ai-workloads-sg'
+      GroupDescription: 'Security group for AI compute workloads'
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-ai-workloads-sg'
+
+  # Self-referencing ingress rule (must be separate to avoid circular dependency)
+  AIWorkloadsIngressRule:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref AIWorkloadsSecurityGroup
+      IpProtocol: -1
+      SourceSecurityGroupId: !Ref AIWorkloadsSecurityGroup
+      Description: 'Internal communication'
+
+  # Egress to VPC endpoints
+  AIWorkloadsEgressToEndpoints:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref AIWorkloadsSecurityGroup
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      DestinationSecurityGroupId: !Ref VPCEndpointsSecurityGroup
+      Description: 'HTTPS to VPC endpoints'
+
+  # Self-referencing egress rule
+  AIWorkloadsEgressRule:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref AIWorkloadsSecurityGroup
+      IpProtocol: -1
+      DestinationSecurityGroupId: !Ref AIWorkloadsSecurityGroup
+      Description: 'Internal communication'
+
+  #==========================================
+  # VPC Flow Logs
+  #==========================================
+  VPCFlowLogsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/vpc/${ProjectName}-${Environment}-flow-logs'
+      RetentionInDays: !Ref LogRetentionDays
+      KmsKeyId: !Ref CloudWatchKeyArn
+
+  VPCFlowLogsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${ProjectName}-${Environment}-vpc-flow-logs-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: vpc-flow-logs.amazonaws.com
+            Action: 'sts:AssumeRole'
+      Policies:
+        - PolicyName: CloudWatchLogsPut
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'logs:CreateLogGroup'
+                  - 'logs:CreateLogStream'
+                  - 'logs:PutLogEvents'
+                  - 'logs:DescribeLogGroups'
+                  - 'logs:DescribeLogStreams'
+                Resource: !GetAtt VPCFlowLogsLogGroup.Arn
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-vpc-flow-logs-role'
+
+  VPCFlowLog:
+    Type: AWS::EC2::FlowLog
+    Properties:
+      ResourceType: VPC
+      ResourceId: !Ref VPC
+      TrafficType: ALL
+      LogDestinationType: cloud-watch-logs
+      LogGroupName: !Ref VPCFlowLogsLogGroup
+      DeliverLogsPermissionArn: !GetAtt VPCFlowLogsRole.Arn
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectName}-${Environment}-vpc-flow-logs'
+
+Outputs:
+  VPCId:
+    Description: 'VPC ID'
+    Value: !Ref VPC
+    Export:
+      Name: !Sub '${AWS::StackName}-VPCId'
+
+  VPCCidr:
+    Description: 'VPC CIDR block'
+    Value: !Ref VpcCIDR
+    Export:
+      Name: !Sub '${AWS::StackName}-VPCCidr'
+
+  PrivateSubnet1Id:
+    Description: 'Private Subnet 1 ID'
+    Value: !Ref PrivateSubnet1
+    Export:
+      Name: !Sub '${AWS::StackName}-PrivateSubnet1Id'
+
+  PrivateSubnet2Id:
+    Description: 'Private Subnet 2 ID'
+    Value: !Ref PrivateSubnet2
+    Export:
+      Name: !Sub '${AWS::StackName}-PrivateSubnet2Id'
+
+  PrivateSubnet3Id:
+    Description: 'Private Subnet 3 ID'
+    Value: !Ref PrivateSubnet3
+    Export:
+      Name: !Sub '${AWS::StackName}-PrivateSubnet3Id'
+
+  EndpointSubnet1Id:
+    Description: 'Endpoint Subnet 1 ID'
+    Value: !Ref EndpointSubnet1
+    Export:
+      Name: !Sub '${AWS::StackName}-EndpointSubnet1Id'
+
+  EndpointSubnet2Id:
+    Description: 'Endpoint Subnet 2 ID'
+    Value: !Ref EndpointSubnet2
+    Export:
+      Name: !Sub '${AWS::StackName}-EndpointSubnet2Id'
+
+  EndpointSubnet3Id:
+    Description: 'Endpoint Subnet 3 ID'
+    Value: !Ref EndpointSubnet3
+    Export:
+      Name: !Sub '${AWS::StackName}-EndpointSubnet3Id'
+
+  VPCEndpointsSecurityGroupId:
+    Description: 'VPC Endpoints Security Group ID'
+    Value: !Ref VPCEndpointsSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-VPCEndpointsSecurityGroupId'
+
+  AIWorkloadsSecurityGroupId:
+    Description: 'AI Workloads Security Group ID'
+    Value: !Ref AIWorkloadsSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-AIWorkloadsSecurityGroupId'
