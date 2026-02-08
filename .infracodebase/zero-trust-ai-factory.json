@@ -101,7 +101,7 @@
     {
       "id": "dynamodb",
       "label": "DynamoDB",
-      "x": 2520,
+      "x": 2417,
       "y": 0,
       "subtitle": "AI Metadata",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png"

@@ -4,14 +4,25 @@ Production-grade infrastructure for building secure, scalable AI systems on AWS 
 
 ## Architecture Overview
 
-This AWS AI Factory implements Zero Trust security principles from the ground up:
+This AWS AI Factory implements a **5-layer Zero Trust architecture** with defense in depth:
 
+```
+Layer 5: Security & Observability → CloudTrail • GuardDuty • Security Hub
+Layer 4: Application             → Bedrock • SageMaker • OpenSearch
+Layer 3: Data                    → S3 • DynamoDB • Backups
+Layer 2: Platform                → KMS • IAM • VPC Endpoints
+Layer 1: Network                 → VPC • Private Subnets • Security Groups
+```
+
+**Security Principles:**
 - **No public access** to any service
 - **Private connectivity** through VPC endpoints (AWS PrivateLink)
-- **Customer-managed encryption** for all data at rest
+- **Customer-managed encryption** for all data at rest (KMS CMK)
 - **IAM roles** instead of long-lived credentials
 - **Comprehensive monitoring** and audit logging
 - **Multi-AZ deployment** for high availability
+
+[📖 View Detailed Layer Documentation](./ARCHITECTURE_LAYERS.md)
 
 ## AWS Service Mapping
 
