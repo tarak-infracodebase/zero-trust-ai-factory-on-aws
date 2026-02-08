@@ -115,9 +115,9 @@
       "subtitle": "✗ No IGW  ✗ No NAT  ✗ No Public Subnets  ✓ Private Endpoints",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/vpc.png",
       "type": "container",
-      "x": 310,
+      "x": 264,
       "y": 90,
-      "width": 1200,
+      "width": 1246,
       "height": 580,
       "parentId": "ai_factory",
       "borderStyle": "dashed"
@@ -145,7 +145,7 @@
       "label": "S3 Gateway",
       "subtitle": "Private",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
-      "x": 310,
+      "x": 356,
       "y": 90,
       "parentId": "vpc"
     },
@@ -154,7 +154,7 @@
       "label": "Bedrock",
       "subtitle": "Claude • Titan",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/bedrock.png",
-      "x": 530,
+      "x": 576,
       "y": 90,
       "parentId": "vpc"
     },
@@ -163,7 +163,7 @@
       "label": "SageMaker",
       "subtitle": "Training",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
-      "x": 530,
+      "x": 576,
       "y": 340,
       "parentId": "vpc"
     },
@@ -172,7 +172,7 @@
       "label": "OpenSearch",
       "subtitle": "Vector RAG",
       "icon": "https://icon.icepanel.io/AWS/svg/Analytics/OpenSearch-Service.svg",
-      "x": 750,
+      "x": 796,
       "y": 90,
       "parentId": "vpc"
     },
@@ -181,7 +181,7 @@
       "label": "S3 Buckets",
       "subtitle": "SSE-KMS",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/simple-storage-service-s3.png",
-      "x": 750,
+      "x": 796,
       "y": 340,
       "parentId": "vpc"
     },
@@ -190,7 +190,7 @@
       "label": "DynamoDB",
       "subtitle": "PITR",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
-      "x": 990,
+      "x": 1036,
       "y": 340,
       "parentId": "vpc"
     },
@@ -199,7 +199,7 @@
       "label": "DynamoDB Gateway",
       "subtitle": "Private",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
-      "x": 310,
+      "x": 356,
       "y": 340,
       "parentId": "vpc"
     }
