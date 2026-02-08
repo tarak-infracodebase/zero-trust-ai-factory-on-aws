@@ -87,7 +87,7 @@
       "type": "container",
       "x": 0,
       "y": 480,
-      "width": 1580,
+      "width": 1600,
       "height": 760,
       "borderStyle": "solid"
     },
@@ -117,7 +117,7 @@
       "type": "container",
       "x": 310,
       "y": 90,
-      "width": 1180,
+      "width": 1200,
       "height": 580,
       "parentId": "ai_factory",
       "borderStyle": "dashed"
@@ -190,17 +190,17 @@
       "label": "DynamoDB",
       "subtitle": "PITR",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
-      "x": 970,
-      "y": 90,
+      "x": 990,
+      "y": 340,
       "parentId": "vpc"
     },
     {
       "id": "ep_dynamodb",
       "label": "DynamoDB Gateway",
+      "subtitle": "Private",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
       "x": 310,
       "y": 340,
-      "subtitle": "Private",
-      "icon": "/icons/aws/network/privatelink.png",
       "parentId": "vpc"
     }
   ],
@@ -272,6 +272,13 @@
       "source": "ep_dynamodb",
       "target": "dynamodb",
       "label": "Private"
+    },
+    {
+      "id": "e11",
+      "source": "sagemaker",
+      "target": "opensearch",
+      "label": "Vector Query",
+      "color": "green"
     }
   ],
   "legend": {

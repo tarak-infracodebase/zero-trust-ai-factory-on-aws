@@ -1,26 +1,19 @@
 # Debug Log - zero-trust-ai-factory.json
-# New request at 2026-02-08T12:03:59.354Z
+# New request at 2026-02-08T12:06:46.061Z
 ============================================================
 
-[2026-02-08T12:03:59.354Z] modify_diagram
+[2026-02-08T12:06:46.061Z] modify_diagram
 
 ## AGENT REASONING
-Adding missing DynamoDB gateway endpoint to match the Terraform code in 11-vpc-endpoints.tf. The code has three gateway endpoints (S3 and DynamoDB) but the diagram only shows S3.
+Adding edge from SageMaker to OpenSearch to show the RAG pattern where SageMaker queries the vector database for retrieval augmented generation. This is a common AI workflow pattern.
 
 ## AGENT INPUT
 {
-  "nodes": [
-    {
-      "id": "ep_dynamodb",
-      "x": 310,
-      "y": 290
-    }
-  ],
   "edges": [
     {
-      "id": "e10",
-      "source": "ep_dynamodb",
-      "target": "dynamodb"
+      "id": "e11",
+      "source": "sagemaker",
+      "target": "opensearch"
     }
   ]
 }
@@ -35,10 +28,10 @@ Nodes (21):
   sec_hub: rel(90, 90) abs(930, 90) [120x150] parent=security
   cloudtrail: rel(310, 90) abs(1150, 90) [120x150] parent=security
   guardduty: rel(530, 90) abs(1370, 90) [120x150] parent=security
-  ai_factory: rel(0, 480) abs(0, 480) [1580x760]
+  ai_factory: rel(0, 480) abs(0, 480) [1600x760]
   iam_roles: rel(90, 180) abs(90, 660) [120x150] parent=ai_factory
   kms_keys: rel(90, 430) abs(90, 910) [120x150] parent=ai_factory
-  vpc: rel(310, 90) abs(310, 570) [1180x580] parent=ai_factory
+  vpc: rel(310, 90) abs(310, 570) [1200x580] parent=ai_factory
   ep_bedrock: rel(90, 90) abs(400, 660) [120x150] parent=vpc
   ep_sagemaker: rel(90, 340) abs(400, 910) [120x150] parent=vpc
   ep_s3: rel(310, 90) abs(620, 660) [120x150] parent=vpc
@@ -46,128 +39,10 @@ Nodes (21):
   sagemaker: rel(530, 340) abs(840, 910) [120x150] parent=vpc
   opensearch: rel(750, 90) abs(1060, 660) [120x150] parent=vpc
   s3_data: rel(750, 340) abs(1060, 910) [120x150] parent=vpc
-  dynamodb: rel(970, 90) abs(1280, 660) [120x150] parent=vpc
-  ep_dynamodb: rel(310, 290) abs(620, 860) [120x150] parent=vpc
-
-Edges (10):
-  e1: governance -> ai_factory
-  e2: security -> ai_factory
-  e3: iam_roles -> bedrock
-  e4: kms_keys -> s3_data
-  e5: ep_bedrock -> bedrock
-  e6: ep_sagemaker -> sagemaker
-  e7: ep_s3 -> s3_data
-  e8: bedrock -> s3_data
-  e9: sagemaker -> s3_data
-  e10: ep_dynamodb -> dynamodb
-
-## VALIDATION SUMMARY
-Status: 1 errors, 5 warnings
-
-## RESPONSE SENT TO AGENT
-```
-## Diagram Modified: zero-trust-ai-factory.json
-
-**Changes:**
-- Created node 'ep_dynamodb'
-- Created edge 'e10'
-
-### Current State (21 nodes, 10 edges)
-
-**Root Nodes:**
-- governance: (0, 0) [740x330]
-- ai_factory: (0, 480) [1580x760]
-- security: (840, 0) [740x330]
-
-**Child Nodes (relative → absolute):**
-In governance:
-  - aws_org: (90, 90) → abs (90, 90)
-  - iam_sso: (310, 90) → abs (310, 90)
-  - scp: (530, 90) → abs (530, 90)
-In security:
-  - sec_hub: (90, 90) → abs (930, 90)
-  - cloudtrail: (310, 90) → abs (1150, 90)
-  - guardduty: (530, 90) → abs (1370, 90)
-In ai_factory:
-  - iam_roles: (90, 180) → abs (90, 660)
-  - kms_keys: (90, 430) → abs (90, 910)
-  - vpc: (310, 90) → abs (310, 570) [1180x580]
-In vpc:
-  - ep_bedrock: (90, 90) → abs (400, 660)
-  - ep_sagemaker: (90, 340) → abs (400, 910)
-  - ep_s3: (310, 90) → abs (620, 660)
-  - ep_dynamodb: (310, 290) → abs (620, 860)
-  - bedrock: (530, 90) → abs (840, 660)
-  - sagemaker: (530, 340) → abs (840, 910)
-  - opensearch: (750, 90) → abs (1060, 660)
-  - s3_data: (750, 340) → abs (1060, 910)
-  - dynamodb: (970, 90) → abs (1280, 660)
-
-**Edges:**
-- e1: governance → ai_factory "Policy Enforcement"
-- e2: security → ai_factory "Continuous Audit"
-- e3: iam_roles → bedrock "Identity Verify"
-- e4: kms_keys → s3_data "Encrypt"
-- e5: ep_bedrock → bedrock "Private"
-- e6: ep_sagemaker → sagemaker "Private"
-- e7: ep_s3 → s3_data "Private"
-- e8: bedrock → s3_data "Read"
-- e9: sagemaker → s3_data "I/O"
-- e10: ep_dynamodb → dynamodb "Private"
-
-### Errors
-- 'ep_s3' and 'ep_dynamodb' are only 50px apart (need 100px). Move 'ep_dynamodb' to y=340 (+50 from current 290)
-
----
-**1 error** — fix errors first
-
-**Look at the diagram image above.** Each error message tells you exactly where to move the node. Follow those suggestions to fix all errors in one call.
-
-
-✓ Saved to 'zero-trust-ai-factory.json' (6 issues to fix)
-```
-
-============================================================
-[2026-02-08T12:04:07.960Z] modify_diagram
-
-## AGENT REASONING
-Fixing spacing error: moving DynamoDB Gateway endpoint to y=340 to maintain 100px minimum spacing from S3 Gateway endpoint.
-
-## AGENT INPUT
-{
-  "nodes": [
-    {
-      "id": "ep_dynamodb",
-      "y": 340
-    }
-  ]
-}
-
-## CURRENT STATE
-Nodes (21):
-  governance: rel(0, 0) abs(0, 0) [740x330]
-  aws_org: rel(90, 90) abs(90, 90) [120x150] parent=governance
-  iam_sso: rel(310, 90) abs(310, 90) [120x150] parent=governance
-  scp: rel(530, 90) abs(530, 90) [120x150] parent=governance
-  security: rel(840, 0) abs(840, 0) [740x330]
-  sec_hub: rel(90, 90) abs(930, 90) [120x150] parent=security
-  cloudtrail: rel(310, 90) abs(1150, 90) [120x150] parent=security
-  guardduty: rel(530, 90) abs(1370, 90) [120x150] parent=security
-  ai_factory: rel(0, 480) abs(0, 480) [1580x760]
-  iam_roles: rel(90, 180) abs(90, 660) [120x150] parent=ai_factory
-  kms_keys: rel(90, 430) abs(90, 910) [120x150] parent=ai_factory
-  vpc: rel(310, 90) abs(310, 570) [1180x580] parent=ai_factory
-  ep_bedrock: rel(90, 90) abs(400, 660) [120x150] parent=vpc
-  ep_sagemaker: rel(90, 340) abs(400, 910) [120x150] parent=vpc
-  ep_s3: rel(310, 90) abs(620, 660) [120x150] parent=vpc
-  bedrock: rel(530, 90) abs(840, 660) [120x150] parent=vpc
-  sagemaker: rel(530, 340) abs(840, 910) [120x150] parent=vpc
-  opensearch: rel(750, 90) abs(1060, 660) [120x150] parent=vpc
-  s3_data: rel(750, 340) abs(1060, 910) [120x150] parent=vpc
-  dynamodb: rel(970, 90) abs(1280, 660) [120x150] parent=vpc
+  dynamodb: rel(990, 340) abs(1300, 910) [120x150] parent=vpc
   ep_dynamodb: rel(310, 340) abs(620, 910) [120x150] parent=vpc
 
-Edges (10):
+Edges (11):
   e1: governance -> ai_factory
   e2: security -> ai_factory
   e3: iam_roles -> bedrock
@@ -178,22 +53,23 @@ Edges (10):
   e8: bedrock -> s3_data
   e9: sagemaker -> s3_data
   e10: ep_dynamodb -> dynamodb
+  e11: sagemaker -> opensearch
 
 ## VALIDATION SUMMARY
-Status: 0 errors, 5 warnings
+Status: 0 errors, 3 warnings
 
 ## RESPONSE SENT TO AGENT
 ```
 ## Diagram Modified: zero-trust-ai-factory.json
 
 **Changes:**
-- Updated node 'ep_dynamodb'
+- Created edge 'e11'
 
-### Current State (21 nodes, 10 edges)
+### Current State (21 nodes, 11 edges)
 
 **Root Nodes:**
 - governance: (0, 0) [740x330]
-- ai_factory: (0, 480) [1580x760]
+- ai_factory: (0, 480) [1600x760]
 - security: (840, 0) [740x330]
 
 **Child Nodes (relative → absolute):**
@@ -208,7 +84,7 @@ In security:
 In ai_factory:
   - iam_roles: (90, 180) → abs (90, 660)
   - kms_keys: (90, 430) → abs (90, 910)
-  - vpc: (310, 90) → abs (310, 570) [1180x580]
+  - vpc: (310, 90) → abs (310, 570) [1200x580]
 In vpc:
   - ep_bedrock: (90, 90) → abs (400, 660)
   - ep_sagemaker: (90, 340) → abs (400, 910)
@@ -218,7 +94,7 @@ In vpc:
   - sagemaker: (530, 340) → abs (840, 910)
   - opensearch: (750, 90) → abs (1060, 660)
   - s3_data: (750, 340) → abs (1060, 910)
-  - dynamodb: (970, 90) → abs (1280, 660)
+  - dynamodb: (990, 340) → abs (1300, 910)
 
 **Edges:**
 - e1: governance → ai_factory "Policy Enforcement"
@@ -231,10 +107,11 @@ In vpc:
 - e8: bedrock → s3_data "Read"
 - e9: sagemaker → s3_data "I/O"
 - e10: ep_dynamodb → dynamodb "Private"
+- e11: sagemaker → opensearch "Vector Query"
 
 ---
 **Layout valid** — no errors
 
 
-✓ Saved to 'zero-trust-ai-factory.json' (5 issues to fix)
+✓ Saved to 'zero-trust-ai-factory.json' (3 issues to fix)
 ```
