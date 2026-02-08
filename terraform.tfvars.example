@@ -1,0 +1,31 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize for your environment
+
+# AWS Configuration
+aws_region   = "us-east-1"
+environment  = "prod"
+project_name = "ai-factory"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Security Settings
+enable_guardduty             = true
+enable_security_hub          = true
+kms_key_rotation_enabled     = true
+
+# Storage Configuration
+s3_versioning_enabled           = true
+dynamodb_point_in_time_recovery = true
+
+# OpenSearch Configuration
+opensearch_instance_type  = "r6g.large.search"
+opensearch_instance_count = 3
+opensearch_volume_size    = 100
+
+# Logging Configuration
+cloudwatch_log_retention_days = 30
+
+# Network Access (Optional)
+# Uncomment and add CIDR blocks if you need VPN/bastion access
+# allowed_cidr_blocks = ["10.1.0.0/16"]

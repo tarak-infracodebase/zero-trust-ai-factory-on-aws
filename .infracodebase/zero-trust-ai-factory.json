@@ -1,0 +1,232 @@
+{
+  "name": "Zero Trust Enterprise AI Factory on AWS",
+  "nodes": [
+    {
+      "id": "region",
+      "label": "AWS Region",
+      "x": 880,
+      "y": 300,
+      "subtitle": "us-east-1",
+      "icon": "/icons/aws/compute/region.png",
+      "type": "container",
+      "width": 1520,
+      "height": 990
+    },
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "x": 90,
+      "y": 90,
+      "subtitle": "10.0.0.0/16",
+      "icon": "/icons/aws/network/vpc.png",
+      "type": "container",
+      "width": 1340,
+      "height": 810,
+      "parentId": "region"
+    },
+    {
+      "id": "private_subnet",
+      "label": "Private Subnets",
+      "x": 90,
+      "y": 90,
+      "subtitle": "AI Workloads",
+      "icon": "/icons/aws/network/private-subnet.png",
+      "type": "container",
+      "width": 520,
+      "height": 330,
+      "parentId": "vpc"
+    },
+    {
+      "id": "endpoint_subnet",
+      "label": "Endpoint Subnets",
+      "x": 730,
+      "y": 90,
+      "subtitle": "PrivateLink",
+      "icon": "/icons/aws/network/private-subnet.png",
+      "type": "container",
+      "width": 520,
+      "height": 630,
+      "parentId": "vpc"
+    },
+    {
+      "id": "sagemaker",
+      "label": "SageMaker",
+      "x": 90,
+      "y": 90,
+      "subtitle": "ML Platform",
+      "icon": "/icons/aws/ml/sagemaker.png",
+      "parentId": "private_subnet"
+    },
+    {
+      "id": "opensearch",
+      "label": "OpenSearch",
+      "x": 310,
+      "y": 90,
+      "subtitle": "Vector Search",
+      "icon": "/icons/aws/analytics/opensearch.png",
+      "parentId": "private_subnet"
+    },
+    {
+      "id": "vpc_endpoint_bedrock",
+      "label": "Bedrock Endpoint",
+      "x": 90,
+      "y": 90,
+      "icon": "/icons/aws/network/privatelink.png",
+      "parentId": "endpoint_subnet"
+    },
+    {
+      "id": "vpc_endpoint_s3",
+      "label": "S3 Endpoint",
+      "x": 310,
+      "y": 90,
+      "icon": "/icons/aws/network/privatelink.png",
+      "parentId": "endpoint_subnet"
+    },
+    {
+      "id": "vpc_endpoint_dynamodb",
+      "label": "DynamoDB Endpoint",
+      "x": 135,
+      "y": 390,
+      "icon": "/icons/aws/network/privatelink.png",
+      "parentId": "endpoint_subnet"
+    },
+    {
+      "id": "s3",
+      "label": "S3 Buckets",
+      "x": 1590,
+      "y": 0,
+      "subtitle": "Encrypted Storage",
+      "icon": "/icons/aws/storage/simple-storage-service-s3-bucket.png"
+    },
+    {
+      "id": "dynamodb",
+      "label": "DynamoDB",
+      "x": 2520,
+      "y": 0,
+      "subtitle": "AI Metadata",
+      "icon": "/icons/aws/database/dynamodb.png"
+    },
+    {
+      "id": "bedrock",
+      "label": "Bedrock",
+      "x": 2740,
+      "y": 0,
+      "subtitle": "Foundation Models",
+      "icon": "/icons/aws/ml/bedrock.png"
+    },
+    {
+      "id": "kms",
+      "label": "KMS",
+      "x": 0,
+      "y": 0,
+      "subtitle": "Customer Keys",
+      "icon": "/icons/aws/security/key-management-service.png"
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "x": 660,
+      "y": 0,
+      "subtitle": "Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png"
+    },
+    {
+      "id": "cloudtrail",
+      "label": "CloudTrail",
+      "x": 220,
+      "y": 0,
+      "subtitle": "Audit Logs",
+      "icon": "/icons/aws/management/cloudtrail.png"
+    },
+    {
+      "id": "guardduty",
+      "label": "GuardDuty",
+      "x": 440,
+      "y": 0,
+      "subtitle": "Threat Detection",
+      "icon": "/icons/aws/security/guardduty.png"
+    },
+    {
+      "id": "security_hub",
+      "label": "Security Hub",
+      "x": 2960,
+      "y": 0,
+      "subtitle": "Compliance",
+      "icon": "/icons/aws/security/security-hub.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "sagemaker",
+      "target": "vpc_endpoint_bedrock",
+      "label": "Private"
+    },
+    {
+      "id": "e2",
+      "source": "sagemaker",
+      "target": "vpc_endpoint_s3",
+      "label": "Private"
+    },
+    {
+      "id": "e3",
+      "source": "sagemaker",
+      "target": "vpc_endpoint_dynamodb",
+      "label": "Private"
+    },
+    {
+      "id": "e4",
+      "source": "sagemaker",
+      "target": "opensearch",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e5",
+      "source": "vpc_endpoint_bedrock",
+      "target": "bedrock",
+      "label": "PrivateLink"
+    },
+    {
+      "id": "e6",
+      "source": "vpc_endpoint_s3",
+      "target": "s3",
+      "label": "PrivateLink"
+    },
+    {
+      "id": "e7",
+      "source": "vpc_endpoint_dynamodb",
+      "target": "dynamodb",
+      "label": "PrivateLink"
+    },
+    {
+      "id": "e8",
+      "source": "kms",
+      "target": "s3",
+      "label": "Encrypt"
+    },
+    {
+      "id": "e9",
+      "source": "kms",
+      "target": "dynamodb",
+      "label": "Encrypt"
+    },
+    {
+      "id": "e10",
+      "source": "kms",
+      "target": "opensearch",
+      "label": "Encrypt"
+    },
+    {
+      "id": "e11",
+      "source": "cloudtrail",
+      "target": "s3",
+      "label": "Logs"
+    },
+    {
+      "id": "e12",
+      "source": "guardduty",
+      "target": "security_hub",
+      "label": "Alerts"
+    }
+  ]
+}
