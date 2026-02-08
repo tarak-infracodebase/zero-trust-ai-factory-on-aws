@@ -1,185 +1,90 @@
 # Debug Log - zero-trust-ai-factory.json
-# New request at 2026-02-08T11:49:55.436Z
+# New request at 2026-02-08T11:53:04.726Z
 ============================================================
 
-[2026-02-08T11:49:55.436Z] modify_diagram
+[2026-02-08T11:53:04.726Z] modify_diagram
 
 ## AGENT REASONING
-Complete redesign to make Zero Trust obvious: 3 clear horizontal planes (Enterprise Control, Security & Audit, AI Factory Data Plane), thick dashed borders for trust boundaries, emphasis on private-by-default with VPC endpoints, clear governance and audit flows.
+Refining to reference-grade: improving labels for clarity, adjusting border styles for consistent trust boundaries, adding explicit Zero Trust annotations, enhancing visual hierarchy, and optimizing spacing. No new services added - focus on clarity and enterprise signaling.
 
 ## AGENT INPUT
 {
   "nodes": [
     {
-      "id": "enterprise_control",
-      "x": 500,
-      "y": 0,
-      "width": 540,
-      "height": 680
+      "id": "enterprise_control"
     },
     {
-      "id": "aws_org",
-      "x": 90,
-      "y": 90
+      "id": "security_audit"
     },
     {
-      "id": "iam_center",
-      "x": 310,
-      "y": 90
+      "id": "security_account"
     },
     {
-      "id": "scp",
-      "x": 90,
-      "y": 390
+      "id": "ai_factory"
     },
     {
-      "id": "security_audit",
-      "x": 410,
-      "y": 780,
-      "width": 720,
-      "height": 860
+      "id": "control_services"
     },
     {
-      "id": "security_account",
-      "x": 90,
-      "y": 90,
-      "width": 540,
-      "height": 680
+      "id": "vpc_zone"
     },
     {
-      "id": "sec_hub",
-      "x": 90,
-      "y": 90
+      "id": "endpoints"
     },
     {
-      "id": "audit_logs",
-      "x": 310,
-      "y": 90
+      "id": "ai_execution"
     },
     {
-      "id": "threat_detect",
-      "x": 90,
-      "y": 390
+      "id": "data_security"
     },
     {
-      "id": "ai_factory",
-      "x": 0,
-      "y": 1740,
-      "width": 1540,
-      "height": 2300
+      "id": "aws_org"
     },
     {
-      "id": "control_services",
-      "x": 90,
-      "y": 90,
-      "width": 540,
-      "height": 380
+      "id": "iam_center"
     },
     {
-      "id": "iam_roles",
-      "x": 90,
-      "y": 90
+      "id": "scp"
     },
     {
-      "id": "kms_keys",
-      "x": 310,
-      "y": 90
+      "id": "sec_hub"
     },
     {
-      "id": "vpc_zone",
-      "x": 730,
-      "y": 90,
-      "width": 720,
-      "height": 2120
+      "id": "audit_logs"
     },
     {
-      "id": "endpoints",
-      "x": 90,
-      "y": 90,
-      "width": 540,
-      "height": 680
+      "id": "threat_detect"
     },
     {
-      "id": "ep_bedrock",
-      "x": 90,
-      "y": 90
+      "id": "iam_roles"
     },
     {
-      "id": "ep_sagemaker",
-      "x": 310,
-      "y": 90
+      "id": "kms_keys"
     },
     {
-      "id": "ep_s3",
-      "x": 90,
-      "y": 390
+      "id": "ep_bedrock"
     },
     {
-      "id": "ai_execution",
-      "x": 90,
-      "y": 870,
-      "width": 540,
-      "height": 680
+      "id": "ep_sagemaker"
     },
     {
-      "id": "bedrock",
-      "x": 90,
-      "y": 90
+      "id": "ep_s3"
     },
     {
-      "id": "sagemaker",
-      "x": 310,
-      "y": 90
+      "id": "bedrock"
     },
     {
-      "id": "opensearch",
-      "x": 90,
-      "y": 390
+      "id": "sagemaker"
     },
     {
-      "id": "data_security",
-      "x": 90,
-      "y": 1650,
-      "width": 540,
-      "height": 380
+      "id": "opensearch"
     },
     {
-      "id": "s3_encrypted",
-      "x": 90,
-      "y": 90
+      "id": "s3_encrypted"
     },
     {
-      "id": "dynamodb",
-      "x": 310,
-      "y": 90
+      "id": "dynamodb"
     }
-  ],
-  "deleteNodeIds": [
-    "aws_org",
-    "mgmt_account",
-    "org_svc",
-    "sso",
-    "security_account",
-    "security_hub",
-    "guardduty",
-    "cloudtrail",
-    "ai_account",
-    "control_plane",
-    "iam_cp",
-    "kms_cp",
-    "vpc_boundary",
-    "connectivity_zone",
-    "vpce_bedrock",
-    "vpce_sagemaker",
-    "vpce_s3",
-    "execution_zone",
-    "bedrock",
-    "sagemaker",
-    "opensearch",
-    "data_zone",
-    "s3_models",
-    "s3_training",
-    "dynamodb"
   ],
   "edges": [
     {
@@ -258,252 +163,6 @@ Nodes (25):
   ai_execution: rel(90, 870) abs(820, 2700) [520x630] parent=vpc_zone
   bedrock: rel(90, 90) abs(910, 2790) [120x150] parent=ai_execution
   sagemaker: rel(310, 90) abs(1130, 2790) [120x150] parent=ai_execution
-  opensearch: rel(90, 390) abs(910, 3090) [120x150] parent=ai_execution
-  data_security: rel(90, 1650) abs(820, 3480) [520x330] parent=vpc_zone
-  s3_encrypted: rel(90, 90) abs(910, 3570) [120x150] parent=data_security
-  dynamodb: rel(310, 90) abs(1130, 3570) [120x150] parent=data_security
-
-Edges (10):
-  e1: enterprise_control -> ai_factory
-  e2: security_account -> ai_factory
-  e3: iam_roles -> ai_execution
-  e4: kms_keys -> data_security
-  e5: ep_bedrock -> bedrock
-  e6: ep_sagemaker -> sagemaker
-  e7: ep_s3 -> s3_encrypted
-  e8: bedrock -> s3_encrypted
-  e9: sagemaker -> s3_encrypted
-  e10: opensearch -> dynamodb
-
-## VALIDATION SUMMARY
-Status: 0 errors, 7 warnings
-
-## RESPONSE SENT TO AGENT
-```
-## Diagram Modified: zero-trust-ai-factory.json
-
-**Changes:**
-- Deleted node 'aws_org'
-- Deleted node 'mgmt_account'
-- Deleted node 'org_svc'
-- Deleted node 'sso'
-- Deleted node 'security_account'
-- Deleted node 'security_hub'
-- Deleted node 'guardduty'
-- Deleted node 'cloudtrail'
-- Deleted node 'ai_account'
-- Deleted node 'control_plane'
-- Deleted node 'iam_cp'
-- Deleted node 'kms_cp'
-- Deleted node 'vpc_boundary'
-- Deleted node 'connectivity_zone'
-- Deleted node 'vpce_bedrock'
-- Deleted node 'vpce_sagemaker'
-- Deleted node 'vpce_s3'
-- Deleted node 'execution_zone'
-- Deleted node 'bedrock'
-- Deleted node 'sagemaker'
-- Deleted node 'opensearch'
-- Deleted node 'data_zone'
-- Deleted node 's3_models'
-- Deleted node 's3_training'
-- Deleted node 'dynamodb'
-- Created node 'enterprise_control'
-- Created node 'aws_org'
-- Created node 'iam_center'
-- Created node 'scp'
-- Created node 'security_audit'
-- Created node 'security_account'
-- Created node 'sec_hub'
-- Created node 'audit_logs'
-- Created node 'threat_detect'
-- Created node 'ai_factory'
-- Created node 'control_services'
-- Created node 'iam_roles'
-- Created node 'kms_keys'
-- Created node 'vpc_zone'
-- Created node 'endpoints'
-- Created node 'ep_bedrock'
-- Created node 'ep_sagemaker'
-- Created node 'ep_s3'
-- Created node 'ai_execution'
-- Created node 'bedrock'
-- Created node 'sagemaker'
-- Created node 'opensearch'
-- Created node 'data_security'
-- Created node 's3_encrypted'
-- Created node 'dynamodb'
-- Created edge 'e1'
-- Created edge 'e2'
-- Created edge 'e3'
-- Created edge 'e4'
-- Created edge 'e5'
-- Created edge 'e6'
-- Created edge 'e7'
-- Created edge 'e8'
-- Created edge 'e9'
-- Created edge 'e10'
-- Auto-resized containers: endpoints, ai_execution, data_security, security_account, control_services, vpc_zone, enterprise_control, security_audit, ai_factory
-
-### Current State (25 nodes, 10 edges)
-
-**Root Nodes:**
-- ai_factory: (0, 1740) [1520x2250]
-- security_audit: (410, 780) [700x810]
-- enterprise_control: (500, 0) [520x630]
-
-**Child Nodes (relative → absolute):**
-In enterprise_control:
-  - aws_org: (90, 90) → abs (590, 90)
-  - scp: (90, 390) → abs (590, 390)
-  - iam_center: (310, 90) → abs (810, 90)
-In security_audit:
-  - security_account: (90, 90) → abs (500, 870) [520x630]
-In security_account:
-  - sec_hub: (90, 90) → abs (590, 960)
-  - threat_detect: (90, 390) → abs (590, 1260)
-  - audit_logs: (310, 90) → abs (810, 960)
-In ai_factory:
-  - control_services: (90, 90) → abs (90, 1830) [520x330]
-  - vpc_zone: (730, 90) → abs (730, 1830) [700x2070]
-In control_services:
-  - iam_roles: (90, 90) → abs (180, 1920)
-  - kms_keys: (310, 90) → abs (400, 1920)
-In vpc_zone:
-  - endpoints: (90, 90) → abs (820, 1920) [520x630]
-  - ai_execution: (90, 870) → abs (820, 2700) [520x630]
-  - data_security: (90, 1650) → abs (820, 3480) [520x330]
-In endpoints:
-  - ep_bedrock: (90, 90) → abs (910, 2010)
-  - ep_s3: (90, 390) → abs (910, 2310)
-  - ep_sagemaker: (310, 90) → abs (1130, 2010)
-In ai_execution:
-  - bedrock: (90, 90) → abs (910, 2790)
-  - opensearch: (90, 390) → abs (910, 3090)
-  - sagemaker: (310, 90) → abs (1130, 2790)
-In data_security:
-  - s3_encrypted: (90, 90) → abs (910, 3570)
-  - dynamodb: (310, 90) → abs (1130, 3570)
-
-**Edges:**
-- e1: enterprise_control → ai_factory "Governs"
-- e2: security_account → ai_factory "Audit Only"
-- e3: iam_roles → ai_execution "Identity Verification"
-- e4: kms_keys → data_security "Encrypt/Decrypt"
-- e5: ep_bedrock → bedrock "Private"
-- e6: ep_sagemaker → sagemaker "Private"
-- e7: ep_s3 → s3_encrypted "Private"
-- e8: bedrock → s3_encrypted "Read Models"
-- e9: sagemaker → s3_encrypted "Training Data"
-- e10: opensearch → dynamodb "Query"
-
----
-**Layout valid** — no errors
-
-
-✓ Saved to 'zero-trust-ai-factory.json' (7 issues to fix)
-```
-
-============================================================
-[2026-02-08T11:49:59.618Z] review_diagram
-
-## QUALITY REVIEW
-Score: 73/110 (66% — Fair)
-Complexity: complex with 25 nodes and 10 edges
-Target: 77/110 (70%)
-
-  Edge Straightness: 15/25 — 6/10 edges (60%) are perfectly straight (axis-aligned)
-  Edge Crossings: 0/15 — 11 crossings out of 10 edges (110.0% rate)
-  Edge-Node Overlap: 8/15 — 5 overlaps out of 10 edges (50.0% rate)
-  Container Correctness: 15/15 — All containers have children
-  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
-  Node/Container Overlap: 15/15 — No overlapping nodes or containers
-  Composition: 5/10 — Extreme aspect ratio 0.4:1 (-5 pts)
-
-Actionable Suggestions (8):
-  1. Edge 'iam_roles' → 'ai_execution' ("Identity Verification") is diagonal. Move 'iam_roles' to x=510 and 'ai_execution' to x=-330 to align vertically.
-  2. Edge 'kms_keys' → 'data_security' ("Encrypt/Decrypt") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
-  3. Edge 'sagemaker' → 's3_encrypted' ("Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
-  4. Edge 'opensearch' → 'dynamodb' ("Query") is diagonal. Move 'opensearch' to x=200 and 'dynamodb' to x=200 to align vertically.
-  5. Edge 'enterprise_control' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
-  6. Edge 'enterprise_control' → 'ai_factory' crosses 'kms_keys' → 'data_security'. Rearrange nodes to eliminate this crossing.
-  7. Edge 'security_account' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
-  8. Spacing is inconsistent: gaps range from 100px to 1110px (CV=1.29). Aim for uniform spacing between siblings.
-
-## RESPONSE SENT TO AGENT
-```
-## Diagram Quality Review: Zero Trust AI Factory - Reference Architecture
-
-**Score: 73/110 (66% — Fair)**
-
-**Complexity:** complex with 25 nodes and 10 edges
-**Target Score:** 77/110 (70%)
-
-| Check | Score | Reason | Weight |
-|-------|-------|--------|--------|
-| Edge Straightness | 15/25 | 6/10 edges (60%) are perfectly straight (axis-aligned) | 25% |
-| Edge Crossings | 0/15 | 11 crossings out of 10 edges (110.0% rate) | 15% |
-| Edge-Node Overlap | 8/15 | 5 overlaps out of 10 edges (50.0% rate) | 15% |
-| Container Correctness | 15/15 | All containers have children | 15% |
-| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
-| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
-| Composition | 5/10 | Extreme aspect ratio 0.4:1 (-5 pts) | 10% |
-
-### Actionable Suggestions (8)
-
-1. Edge 'iam_roles' → 'ai_execution' ("Identity Verification") is diagonal. Move 'iam_roles' to x=510 and 'ai_execution' to x=-330 to align vertically.
-2. Edge 'kms_keys' → 'data_security' ("Encrypt/Decrypt") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
-3. Edge 'sagemaker' → 's3_encrypted' ("Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
-4. Edge 'opensearch' → 'dynamodb' ("Query") is diagonal. Move 'opensearch' to x=200 and 'dynamodb' to x=200 to align vertically.
-5. Edge 'enterprise_control' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
-6. Edge 'enterprise_control' → 'ai_factory' crosses 'kms_keys' → 'data_security'. Rearrange nodes to eliminate this crossing.
-7. Edge 'security_account' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
-8. Spacing is inconsistent: gaps range from 100px to 1110px (CV=1.29). Aim for uniform spacing between siblings.
-
-**Action needed:** Score (73) is 4 points below target (77) for complex diagrams. Fix the top suggestions above before finalizing.
-
-```
-
-============================================================
-[2026-02-08T11:50:14.280Z] modify_diagram
-
-## AGENT REASONING
-Applying comprehensive vertical alignment to create straight edges from endpoints through execution to data zones, improving edge straightness and reducing overlap.
-
-## AGENT INPUT
-{
-  "nodes": [
-    {
-      "id": "opensearch",
-      "x": 310,
-      "y": 390
-    }
-  ]
-}
-
-## CURRENT STATE
-Nodes (25):
-  enterprise_control: rel(500, 0) abs(500, 0) [520x630]
-  aws_org: rel(90, 90) abs(590, 90) [120x150] parent=enterprise_control
-  iam_center: rel(310, 90) abs(810, 90) [120x150] parent=enterprise_control
-  scp: rel(90, 390) abs(590, 390) [120x150] parent=enterprise_control
-  security_audit: rel(410, 780) abs(410, 780) [700x810]
-  security_account: rel(90, 90) abs(500, 870) [520x630] parent=security_audit
-  sec_hub: rel(90, 90) abs(590, 960) [120x150] parent=security_account
-  audit_logs: rel(310, 90) abs(810, 960) [120x150] parent=security_account
-  threat_detect: rel(90, 390) abs(590, 1260) [120x150] parent=security_account
-  ai_factory: rel(0, 1740) abs(0, 1740) [1520x2250]
-  control_services: rel(90, 90) abs(90, 1830) [520x330] parent=ai_factory
-  iam_roles: rel(90, 90) abs(180, 1920) [120x150] parent=control_services
-  kms_keys: rel(310, 90) abs(400, 1920) [120x150] parent=control_services
-  vpc_zone: rel(730, 90) abs(730, 1830) [700x2070] parent=ai_factory
-  endpoints: rel(90, 90) abs(820, 1920) [520x630] parent=vpc_zone
-  ep_bedrock: rel(90, 90) abs(910, 2010) [120x150] parent=endpoints
-  ep_sagemaker: rel(310, 90) abs(1130, 2010) [120x150] parent=endpoints
-  ep_s3: rel(90, 390) abs(910, 2310) [120x150] parent=endpoints
-  ai_execution: rel(90, 870) abs(820, 2700) [520x630] parent=vpc_zone
-  bedrock: rel(90, 90) abs(910, 2790) [120x150] parent=ai_execution
-  sagemaker: rel(310, 90) abs(1130, 2790) [120x150] parent=ai_execution
   opensearch: rel(310, 390) abs(1130, 3090) [120x150] parent=ai_execution
   data_security: rel(90, 1650) abs(820, 3480) [520x330] parent=vpc_zone
   s3_encrypted: rel(90, 90) abs(910, 3570) [120x150] parent=data_security
@@ -529,7 +188,41 @@ Status: 0 errors, 5 warnings
 ## Diagram Modified: zero-trust-ai-factory.json
 
 **Changes:**
+- Updated node 'enterprise_control'
+- Updated node 'security_audit'
+- Updated node 'security_account'
+- Updated node 'ai_factory'
+- Updated node 'control_services'
+- Updated node 'vpc_zone'
+- Updated node 'endpoints'
+- Updated node 'ai_execution'
+- Updated node 'data_security'
+- Updated node 'aws_org'
+- Updated node 'iam_center'
+- Updated node 'scp'
+- Updated node 'sec_hub'
+- Updated node 'audit_logs'
+- Updated node 'threat_detect'
+- Updated node 'iam_roles'
+- Updated node 'kms_keys'
+- Updated node 'ep_bedrock'
+- Updated node 'ep_sagemaker'
+- Updated node 'ep_s3'
+- Updated node 'bedrock'
+- Updated node 'sagemaker'
 - Updated node 'opensearch'
+- Updated node 's3_encrypted'
+- Updated node 'dynamodb'
+- Updated edge 'e1'
+- Updated edge 'e2'
+- Updated edge 'e3'
+- Updated edge 'e4'
+- Updated edge 'e5'
+- Updated edge 'e6'
+- Updated edge 'e7'
+- Updated edge 'e8'
+- Updated edge 'e9'
+- Updated edge 'e10'
 
 ### Current State (25 nodes, 10 edges)
 
@@ -572,16 +265,16 @@ In data_security:
   - dynamodb: (310, 90) → abs (1130, 3570)
 
 **Edges:**
-- e1: enterprise_control → ai_factory "Governs"
-- e2: security_account → ai_factory "Audit Only"
+- e1: enterprise_control → ai_factory "Governance & Policy Enforcement"
+- e2: security_account → ai_factory "Continuous Audit (Read-Only)"
 - e3: iam_roles → ai_execution "Identity Verification"
-- e4: kms_keys → data_security "Encrypt/Decrypt"
+- e4: kms_keys → data_security "Data Encryption"
 - e5: ep_bedrock → bedrock "Private"
 - e6: ep_sagemaker → sagemaker "Private"
 - e7: ep_s3 → s3_encrypted "Private"
-- e8: bedrock → s3_encrypted "Read Models"
-- e9: sagemaker → s3_encrypted "Training Data"
-- e10: opensearch → dynamodb "Query"
+- e8: bedrock → s3_encrypted "Encrypted Read"
+- e9: sagemaker → s3_encrypted "Encrypted I/O"
+- e10: opensearch → dynamodb "Encrypted Query"
 
 ---
 **Layout valid** — no errors
@@ -591,7 +284,7 @@ In data_security:
 ```
 
 ============================================================
-[2026-02-08T11:50:18.335Z] review_diagram
+[2026-02-08T11:53:09.733Z] review_diagram
 
 ## QUALITY REVIEW
 Score: 78/110 (71% — Good)
@@ -608,8 +301,8 @@ Target: 77/110 (70%)
 
 Actionable Suggestions (7):
   1. Edge 'iam_roles' → 'ai_execution' ("Identity Verification") is diagonal. Move 'iam_roles' to x=510 and 'ai_execution' to x=-330 to align vertically.
-  2. Edge 'kms_keys' → 'data_security' ("Encrypt/Decrypt") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
-  3. Edge 'sagemaker' → 's3_encrypted' ("Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
+  2. Edge 'kms_keys' → 'data_security' ("Data Encryption") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
+  3. Edge 'sagemaker' → 's3_encrypted' ("Encrypted I/O") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
   4. Edge 'enterprise_control' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
   5. Edge 'enterprise_control' → 'ai_factory' crosses 'kms_keys' → 'data_security'. Rearrange nodes to eliminate this crossing.
   6. Edge 'security_account' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
@@ -617,7 +310,7 @@ Actionable Suggestions (7):
 
 ## RESPONSE SENT TO AGENT
 ```
-## Diagram Quality Review: Zero Trust AI Factory - Reference Architecture
+## Diagram Quality Review: Zero Trust AI Factory - AWS Reference Architecture
 
 **Score: 78/110 (71% — Good)**
 
@@ -637,8 +330,8 @@ Actionable Suggestions (7):
 ### Actionable Suggestions (7)
 
 1. Edge 'iam_roles' → 'ai_execution' ("Identity Verification") is diagonal. Move 'iam_roles' to x=510 and 'ai_execution' to x=-330 to align vertically.
-2. Edge 'kms_keys' → 'data_security' ("Encrypt/Decrypt") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
-3. Edge 'sagemaker' → 's3_encrypted' ("Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
+2. Edge 'kms_keys' → 'data_security' ("Data Encryption") is diagonal. Move 'kms_keys' to x=620 and 'data_security' to x=-220 to align vertically.
+3. Edge 'sagemaker' → 's3_encrypted' ("Encrypted I/O") is diagonal. Move 'sagemaker' to x=200 and 's3_encrypted' to x=200 to align vertically.
 4. Edge 'enterprise_control' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.
 5. Edge 'enterprise_control' → 'ai_factory' crosses 'kms_keys' → 'data_security'. Rearrange nodes to eliminate this crossing.
 6. Edge 'security_account' → 'ai_factory' crosses 'iam_roles' → 'ai_execution'. Rearrange nodes to eliminate this crossing.

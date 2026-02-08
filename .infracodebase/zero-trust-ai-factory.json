@@ -1,53 +1,53 @@
 {
-  "name": "Zero Trust AI Factory - Reference Architecture",
+  "name": "Zero Trust AI Factory - AWS Reference Architecture",
   "nodes": [
     {
       "id": "enterprise_control",
-      "label": "ENTERPRISE CONTROL PLANE",
-      "subtitle": "Identity & Governance",
-      "icon": "/icons/aws/management/organizations.png",
-      "type": "container",
+      "label": "ENTERPRISE GOVERNANCE & IDENTITY PLANE",
       "x": 500,
       "y": 0,
+      "subtitle": "Multi-Account Control • Service Control Policies • Centralized SSO",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/organizations.png",
+      "type": "container",
       "width": 520,
       "height": 630,
-      "borderStyle": "solid"
+      "borderStyle": "dashed"
     },
     {
       "id": "aws_org",
       "label": "AWS Organizations",
-      "subtitle": "Multi-Account Management",
-      "icon": "/icons/aws/management/organizations.png",
       "x": 90,
       "y": 90,
+      "subtitle": "Account Hierarchy",
+      "icon": "/icons/aws/management/organizations.png",
       "parentId": "enterprise_control"
     },
     {
       "id": "iam_center",
       "label": "IAM Identity Center",
-      "subtitle": "SSO + MFA Required",
-      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "x": 310,
       "y": 90,
+      "subtitle": "MFA Required",
+      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "parentId": "enterprise_control"
     },
     {
       "id": "scp",
       "label": "Service Control Policies",
-      "subtitle": "Guardrails & Constraints",
-      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "x": 90,
       "y": 390,
+      "subtitle": "Policy Enforcement",
+      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "parentId": "enterprise_control"
     },
     {
       "id": "security_audit",
-      "label": "SECURITY & AUDIT PLANE",
-      "subtitle": "Monitoring & Compliance",
-      "icon": "/icons/aws/security/security-hub.png",
-      "type": "container",
+      "label": "SECURITY, AUDIT & COMPLIANCE PLANE",
       "x": 410,
       "y": 780,
+      "subtitle": "Centralized Monitoring • Continuous Compliance • Threat Detection",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
+      "type": "container",
       "width": 700,
       "height": 810,
       "borderStyle": "dashed"
@@ -55,63 +55,63 @@
     {
       "id": "security_account",
       "label": "Security Account",
-      "subtitle": "Isolated Read-Only Access",
-      "icon": "/icons/aws/security/security-hub.png",
-      "type": "container",
       "x": 90,
       "y": 90,
+      "subtitle": "Isolated Read-Only Access",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
+      "type": "container",
       "width": 520,
       "height": 630,
       "parentId": "security_audit",
-      "borderStyle": "solid"
+      "borderStyle": "dashed"
     },
     {
       "id": "sec_hub",
       "label": "Security Hub",
-      "subtitle": "Compliance Dashboard",
-      "icon": "/icons/aws/security/security-hub.png",
       "x": 90,
       "y": 90,
+      "subtitle": "CIS • NIST • PCI-DSS",
+      "icon": "/icons/aws/security/security-hub.png",
       "parentId": "security_account"
     },
     {
       "id": "audit_logs",
       "label": "CloudTrail",
-      "subtitle": "All API Calls Logged",
-      "icon": "/icons/aws/management/cloudtrail.png",
       "x": 310,
       "y": 90,
+      "subtitle": "Immutable Audit Trail",
+      "icon": "/icons/aws/management/cloudtrail.png",
       "parentId": "security_account"
     },
     {
       "id": "threat_detect",
       "label": "GuardDuty",
-      "subtitle": "Threat Detection",
-      "icon": "/icons/aws/security/guardduty.png",
       "x": 90,
       "y": 390,
+      "subtitle": "ML-Based Threats",
+      "icon": "/icons/aws/security/guardduty.png",
       "parentId": "security_account"
     },
     {
       "id": "ai_factory",
-      "label": "AI FACTORY DATA PLANE",
-      "subtitle": "Private-by-Default Execution",
-      "icon": "/icons/aws/ml/bedrock.png",
-      "type": "container",
+      "label": "ZERO TRUST AI FACTORY",
       "x": 0,
       "y": 1740,
+      "subtitle": "Private Execution • Identity-Based Access • Encrypted Data Paths • No Implicit Trust",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/bedrock.png",
+      "type": "container",
       "width": 1520,
       "height": 2250,
       "borderStyle": "solid"
     },
     {
       "id": "control_services",
-      "label": "Control Services",
-      "subtitle": "AWS-Managed",
-      "icon": "/icons/aws/security/key-management-service.png",
-      "type": "container",
+      "label": "Control Plane (AWS-Managed)",
       "x": 90,
       "y": 90,
+      "subtitle": "Identity • Encryption • Zero Trust Enforcement",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/key-management-service.png",
+      "type": "container",
       "width": 520,
       "height": 330,
       "parentId": "ai_factory",
@@ -120,29 +120,29 @@
     {
       "id": "iam_roles",
       "label": "IAM Roles",
-      "subtitle": "Identity-Based Access",
-      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "x": 90,
       "y": 90,
+      "subtitle": "Least Privilege",
+      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
       "parentId": "control_services"
     },
     {
       "id": "kms_keys",
       "label": "KMS Keys",
-      "subtitle": "Encryption at Rest",
-      "icon": "/icons/aws/security/key-management-service.png",
       "x": 310,
       "y": 90,
+      "subtitle": "Auto-Rotation Enabled",
+      "icon": "/icons/aws/security/key-management-service.png",
       "parentId": "control_services"
     },
     {
       "id": "vpc_zone",
-      "label": "Private VPC (10.0.0.0/16)",
-      "subtitle": "NO Internet Gateway | NO NAT Gateway | NO Public Subnets",
-      "icon": "/icons/aws/network/vpc.png",
-      "type": "container",
+      "label": "Private VPC - Zero Trust Network",
       "x": 730,
       "y": 90,
+      "subtitle": "✗ No Internet Gateway  ✗ No NAT Gateway  ✗ No Public Subnets  ✓ Private Endpoints Only",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/vpc.png",
+      "type": "container",
       "width": 700,
       "height": 2070,
       "parentId": "ai_factory",
@@ -150,12 +150,12 @@
     },
     {
       "id": "endpoints",
-      "label": "VPC Interface Endpoints",
-      "subtitle": "Private AWS Service Access",
-      "icon": "/icons/aws/network/privatelink.png",
-      "type": "container",
+      "label": "VPC Interface Endpoints Layer",
       "x": 90,
       "y": 90,
+      "subtitle": "Private AWS API Access",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
+      "type": "container",
       "width": 520,
       "height": 630,
       "parentId": "vpc_zone",
@@ -164,38 +164,38 @@
     {
       "id": "ep_bedrock",
       "label": "Bedrock Endpoint",
-      "subtitle": "Private API",
-      "icon": "/icons/aws/network/privatelink.png",
       "x": 90,
       "y": 90,
+      "subtitle": "Private Link",
+      "icon": "/icons/aws/network/privatelink.png",
       "parentId": "endpoints"
     },
     {
       "id": "ep_sagemaker",
       "label": "SageMaker Endpoint",
-      "subtitle": "Private API",
-      "icon": "/icons/aws/network/privatelink.png",
       "x": 310,
       "y": 90,
+      "subtitle": "Private Link",
+      "icon": "/icons/aws/network/privatelink.png",
       "parentId": "endpoints"
     },
     {
       "id": "ep_s3",
       "label": "S3 Gateway Endpoint",
-      "subtitle": "Private Data Access",
-      "icon": "/icons/aws/network/privatelink.png",
       "x": 90,
       "y": 390,
+      "subtitle": "Gateway Endpoint",
+      "icon": "/icons/aws/network/privatelink.png",
       "parentId": "endpoints"
     },
     {
       "id": "ai_execution",
       "label": "Trusted AI Execution Zone",
-      "subtitle": "Private Subnets Only",
-      "icon": "/icons/aws/ml/sagemaker.png",
-      "type": "container",
       "x": 90,
       "y": 870,
+      "subtitle": "Private Subnets • Identity-Verified Access Only",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
+      "type": "container",
       "width": 520,
       "height": 630,
       "parentId": "vpc_zone",
@@ -204,19 +204,19 @@
     {
       "id": "bedrock",
       "label": "Bedrock Runtime",
-      "subtitle": "Foundation Models",
-      "icon": "/icons/aws/ml/bedrock.png",
       "x": 90,
       "y": 90,
+      "subtitle": "Claude • Titan • Llama",
+      "icon": "/icons/aws/ml/bedrock.png",
       "parentId": "ai_execution"
     },
     {
       "id": "sagemaker",
       "label": "SageMaker",
-      "subtitle": "Custom Models",
-      "icon": "/icons/aws/ml/sagemaker.png",
       "x": 310,
       "y": 90,
+      "subtitle": "Training • Inference",
+      "icon": "/icons/aws/ml/sagemaker.png",
       "parentId": "ai_execution"
     },
     {
@@ -224,18 +224,18 @@
       "label": "OpenSearch",
       "x": 310,
       "y": 390,
-      "subtitle": "Vector Search (RAG)",
+      "subtitle": "Vector DB (RAG)",
       "icon": "/icons/aws/analytics/elasticsearch-service.png",
       "parentId": "ai_execution"
     },
     {
       "id": "data_security",
       "label": "Data Security Zone",
-      "subtitle": "Encrypted at Rest with KMS",
-      "icon": "/icons/aws/storage/simple-storage-service-s3.png",
-      "type": "container",
       "x": 90,
       "y": 1650,
+      "subtitle": "Encrypted at Rest (KMS CMK) • Versioned • Immutable",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/simple-storage-service-s3.png",
+      "type": "container",
       "width": 520,
       "height": 330,
       "parentId": "vpc_zone",
@@ -244,19 +244,19 @@
     {
       "id": "s3_encrypted",
       "label": "S3 Buckets",
-      "subtitle": "Training Data + Models",
-      "icon": "/icons/aws/storage/simple-storage-service-s3.png",
       "x": 90,
       "y": 90,
+      "subtitle": "SSE-KMS • Versioned",
+      "icon": "/icons/aws/storage/simple-storage-service-s3.png",
       "parentId": "data_security"
     },
     {
       "id": "dynamodb",
       "label": "DynamoDB",
-      "subtitle": "AI Metadata",
-      "icon": "/icons/aws/database/dynamodb.png",
       "x": 310,
       "y": 90,
+      "subtitle": "PITR Enabled",
+      "icon": "/icons/aws/database/dynamodb.png",
       "parentId": "data_security"
     }
   ],
@@ -265,7 +265,7 @@
       "id": "e1",
       "source": "enterprise_control",
       "target": "ai_factory",
-      "label": "Governs",
+      "label": "Governance & Policy Enforcement",
       "color": "purple",
       "style": "dashed"
     },
@@ -273,7 +273,7 @@
       "id": "e2",
       "source": "security_account",
       "target": "ai_factory",
-      "label": "Audit Only",
+      "label": "Continuous Audit (Read-Only)",
       "color": "blue",
       "style": "dashed"
     },
@@ -282,14 +282,16 @@
       "source": "iam_roles",
       "target": "ai_execution",
       "label": "Identity Verification",
-      "color": "red"
+      "color": "red",
+      "style": "solid"
     },
     {
       "id": "e4",
       "source": "kms_keys",
       "target": "data_security",
-      "label": "Encrypt/Decrypt",
-      "color": "green"
+      "label": "Data Encryption",
+      "color": "green",
+      "style": "solid"
     },
     {
       "id": "e5",
@@ -316,33 +318,36 @@
       "id": "e8",
       "source": "bedrock",
       "target": "s3_encrypted",
-      "label": "Read Models",
+      "label": "Encrypted Read",
+      "color": "green",
       "style": "solid"
     },
     {
       "id": "e9",
       "source": "sagemaker",
       "target": "s3_encrypted",
-      "label": "Training Data",
+      "label": "Encrypted I/O",
+      "color": "green",
       "style": "solid"
     },
     {
       "id": "e10",
       "source": "opensearch",
       "target": "dynamodb",
-      "label": "Query",
+      "label": "Encrypted Query",
+      "color": "green",
       "style": "solid"
     }
   ],
   "legend": {
     "edges": [
       {
-        "label": "Identity Verification",
+        "label": "Identity Verification (Zero Trust)",
         "color": "red",
         "style": "solid"
       },
       {
-        "label": "Encryption Operations",
+        "label": "Encrypted Data Path (KMS)",
         "color": "green",
         "style": "solid"
       },
@@ -352,12 +357,12 @@
         "style": "dashed"
       },
       {
-        "label": "Governance",
+        "label": "Governance & Policy",
         "color": "purple",
         "style": "dashed"
       },
       {
-        "label": "Private Data Flow",
+        "label": "Private Network Flow",
         "style": "solid"
       }
     ]

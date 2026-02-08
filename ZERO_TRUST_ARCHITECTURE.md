@@ -1,4 +1,4 @@
-# Zero Trust AI Factory Architecture
+# Zero Trust AI Factory - AWS Reference Architecture
 
 **Enterprise-Grade, Private-by-Default AI Infrastructure on AWS**
 
@@ -18,80 +18,114 @@ This Zero Trust AI Factory implements a defense-in-depth security model with str
 
 ---
 
-## Architecture Diagram
+## Reference Architecture Diagram
 
-The diagram visualizes the complete Zero Trust architecture across three AWS accounts with clear trust boundaries:
+The diagram visualizes the complete Zero Trust architecture with three distinct planes and clear trust boundaries:
 
-![Zero Trust AI Factory Architecture](zero-trust-ai-factory.json)
+![Zero Trust AI Factory Reference Architecture](zero-trust-ai-factory.json)
 
-### Diagram Legend
+### Three-Plane Architecture
 
-- **Red Edges**: Identity verification flows (IAM → Execution Zone)
-- **Green Edges**: Encryption operations (KMS → Data Security Zone)
-- **Blue Dashed Edges**: Security monitoring (Security Account → AI Factory)
-- **Purple Dashed Edges**: Governance (Management Account → AI Factory)
-- **Black Edges**: Private data flows within VPC
+**1. Enterprise Governance & Identity Plane**
+   - AWS Organizations with Service Control Policies (SCPs)
+   - IAM Identity Center with MFA enforcement
+   - Centralized identity and policy enforcement
+
+**2. Security, Audit & Compliance Plane**
+   - Security Hub for compliance dashboards (CIS, NIST, PCI-DSS)
+   - CloudTrail for immutable audit trails
+   - GuardDuty for ML-based threat detection
+   - Read-only access to all workload accounts
+
+**3. Zero Trust AI Factory (Private Execution)**
+   - Control Plane: IAM roles (least privilege) + KMS keys (auto-rotation)
+   - Private VPC: No internet gateway, no NAT gateway, no public subnets
+   - VPC Interface Endpoints for private AWS API access
+   - Trusted AI Execution Zone in private subnets
+   - Data Security Zone with KMS encryption and versioning
+
+### Edge Color Semantics
+
+- **Red Solid**: Identity verification (Zero Trust enforcement)
+- **Green Solid**: Encrypted data paths (KMS-encrypted)
+- **Blue Dashed**: Continuous audit flow (read-only)
+- **Purple Dashed**: Governance and policy enforcement
+- **Black Solid**: Private network flows within VPC
 
 ---
 
-## Multi-Account Security Boundary
+## Three-Plane Architecture
 
-### AWS Organization Structure
+### 1. Enterprise Governance & Identity Plane
 
-The architecture uses three AWS accounts to establish strong security boundaries:
+**Purpose**: Multi-account control, centralized identity, and policy enforcement
 
-#### 1. Management Account
-**Purpose**: Identity governance and organizational control
+**Components**:
+- **AWS Organizations**: Account hierarchy and management
+- **IAM Identity Center**: Single sign-on with MFA required
+- **Service Control Policies (SCPs)**: Preventive guardrails enforced at organization level
 
-**Services**:
-- **AWS Organizations**: Central account management and SCPs (Service Control Policies)
-- **IAM Identity Center (AWS SSO)**: Single sign-on and federated identity
+**Trust Model**:
+- Controls who can access AWS and what they can do
+- Enforces organization-wide policies that even administrators cannot bypass
+- Provides break-glass emergency access procedures
 
-**Trust Boundary**: Controls who can access AWS and what they can do
+**Zero Trust Implementation**:
+- MFA required for all human access
+- No standing privileges - temporary credentials only
+- Cross-account access via explicit role assumption
+- SCPs prevent disabling security controls (CloudTrail, KMS, encryption)
 
-**Security Controls**:
-- Multi-factor authentication (MFA) required for all users
-- Break-glass emergency access procedures
-- Cross-account role assumption with explicit trust policies
-- CloudTrail logging of all management operations
+### 2. Security, Audit & Compliance Plane
 
-#### 2. Security Account
-**Purpose**: Centralized security monitoring and incident response
+**Purpose**: Centralized security monitoring, continuous compliance, and threat detection
 
-**Services**:
-- **Security Hub**: Aggregated security findings and compliance checks
-- **GuardDuty**: Threat detection using ML and behavioral analysis
-- **CloudTrail**: Audit logs for all API calls across organization
+**Components**:
+- **Security Hub**: Compliance dashboard (CIS AWS Foundations, NIST 800-53, PCI-DSS)
+- **CloudTrail**: Immutable audit trail of all API calls across organization
+- **GuardDuty**: ML-based threat detection analyzing VPC Flow Logs and CloudTrail
 
-**Trust Boundary**: Observes all accounts but cannot modify workloads
-
-**Security Controls**:
+**Trust Model**:
 - Read-only access to all accounts for monitoring
-- Real-time threat detection and alerting
-- Automated compliance checking (CIS, PCI-DSS, NIST)
-- Isolated from workload accounts to prevent tampering
+- Cannot modify workload configurations (observability without control)
+- Isolated in separate AWS account
 
-#### 3. AI Factory Account
-**Purpose**: Isolated AI/ML workload execution
+**Zero Trust Implementation**:
+- Continuous audit of all API calls
+- Real-time threat detection and alerting
+- Automated compliance checking with remediation recommendations
+- Audit logs encrypted with KMS and immutable
+
+### 3. Zero Trust AI Factory (Private Execution)
+
+**Purpose**: Isolated AI/ML workload execution with no implicit trust
 
 **Trust Boundary**: Complete network isolation with no public access
 
 **Components**:
-- Control Plane (IAM, KMS)
-- VPC with private subnets
-- AI execution zone (Bedrock, SageMaker, OpenSearch)
-- Data security zone (S3, DynamoDB)
+- **Control Plane (AWS-Managed)**: IAM roles with least privilege + KMS keys with auto-rotation
+- **Private VPC**: ✗ No Internet Gateway ✗ No NAT Gateway ✗ No Public Subnets
+- **VPC Interface Endpoints Layer**: Private AWS API access via PrivateLink
+- **Trusted AI Execution Zone**: Bedrock, SageMaker, OpenSearch in private subnets
+- **Data Security Zone**: S3 (SSE-KMS, versioned) and DynamoDB (PITR enabled)
+
+**Zero Trust Implementation**:
+- Identity-based access only (IAM verification required for every operation)
+- Encrypted data paths (all data flows use KMS encryption)
+- No implicit trust based on network location
+- Private endpoints only - no internet exposure
 
 ---
 
-## Trust Boundaries Within AI Factory Account
+## Trust Boundaries and Security Zones
 
-### 1. Control Plane (Dashed Border)
+### Control Plane (AWS-Managed)
+
 **Purpose**: Identity verification and encryption key management
 
-**Services**:
-- **IAM**: Authentication and authorization for all workloads
-- **KMS**: Customer-managed encryption keys with automatic rotation
+**Components**:
+- **IAM Roles**: Least-privilege access policies scoped to specific resources
+- **KMS Keys**: Customer-managed keys with auto-rotation enabled
 
 **Trust Model**:
 - Every API call requires IAM authentication
@@ -99,90 +133,97 @@ The architecture uses three AWS accounts to establish strong security boundaries
 - Key policies enforce encryption for all data operations
 
 **Zero Trust Implementation**:
-- No long-lived credentials - all access via temporary IAM role sessions
-- Fine-grained policies scoped to individual resources
+- No long-lived credentials - temporary IAM role sessions only
+- Fine-grained policies with explicit resource ARNs (no wildcards where possible)
 - KMS key grants expire after use
-- CloudTrail logs all key usage for audit
+- CloudTrail logs all IAM and KMS operations
 
-### 2. VPC - Private Network (Solid Border)
+### Private VPC - Zero Trust Network
+
 **CIDR**: 10.0.0.0/16
-**Trust Model**: Private-by-default, no internet access
+
+**Explicit Zero Trust Constraints**:
+- ✗ **No Internet Gateway** - No inbound internet traffic
+- ✗ **No NAT Gateway** - No outbound internet traffic
+- ✗ **No Public Subnets** - All subnets are private
+- ✓ **Private Endpoints Only** - AWS service access via VPC endpoints
 
 **Network Security**:
-- No internet gateway (no inbound/outbound internet)
-- No NAT gateway (no outbound internet)
-- All AWS service access via VPC endpoints (PrivateLink)
 - VPC Flow Logs capture all network traffic
+- Security groups deny all by default (explicit allow required)
+- Network ACLs provide stateless filtering
+- All inter-service communication stays within VPC
 
 **Zero Trust Implementation**:
 - Network location grants no implicit trust
 - Security groups enforce least-privilege traffic rules
-- All inter-service communication stays within VPC
 - VPC endpoints provide private connectivity without internet exposure
+- DNS resolution points to private IPs only
 
-### 3. Connectivity Zone (Dotted Border)
-**Purpose**: Private AWS service access via VPC Interface Endpoints
+### VPC Interface Endpoints Layer
 
-**VPC Endpoints**:
-- **Bedrock Endpoint**: Private API access to foundation models
-- **SageMaker Endpoint**: Private access to SageMaker APIs
-- **S3 Gateway Endpoint**: Private access to S3 buckets
+**Purpose**: Private AWS service access via AWS PrivateLink
 
-**Trust Model**: All traffic to AWS services stays on AWS backbone
+**Endpoints**:
+- **Bedrock Endpoint**: Private Link to foundation model APIs
+- **SageMaker Endpoint**: Private Link to SageMaker APIs
+- **S3 Gateway Endpoint**: Private gateway to S3 buckets
+
+**Trust Model**: All traffic to AWS services stays on AWS backbone (never traverses internet)
 
 **Zero Trust Implementation**:
 - No public IP addresses assigned to endpoints
-- Endpoint policies restrict access to specific resources
+- Endpoint policies restrict access to specific S3 buckets and services
 - IAM authentication required even from within VPC
-- DNS resolution points to private IPs only
+- DNS names resolve to private IPs (10.0.0.0/16)
 
-### 4. AI Execution Zone (Solid Border)
-**Purpose**: AI/ML workload compute with no internet access
+### Trusted AI Execution Zone
+
+**Purpose**: AI/ML workload compute with identity-verified access only
 
 **Services**:
-- **Amazon Bedrock**: Foundation models (Claude, Titan, Llama)
+- **Bedrock Runtime**: Foundation models (Claude, Titan, Llama)
 - **SageMaker**: Custom model training and inference
-- **OpenSearch**: Vector search for RAG (Retrieval Augmented Generation)
+- **OpenSearch**: Vector database for RAG (Retrieval Augmented Generation)
 
-**Trust Model**: Isolated execution with explicit IAM permissions
+**Trust Model**: Isolated execution in private subnets with explicit IAM permissions
 
 **Zero Trust Implementation**:
-- All services deployed in private subnets
+- All services deployed in private subnets (no internet access)
 - Security groups limit traffic to required ports only
-- IAM roles with least-privilege policies
+- IAM roles with least-privilege policies (read training data, write models)
 - All model invocations logged to CloudTrail
-- KMS encryption for all compute resources (EBS, OpenSearch)
+- KMS encryption for all compute resources (EBS volumes, OpenSearch indices)
 
-**Data Flow**:
-1. Bedrock invocation → Authenticated via IAM
-2. Bedrock retrieves model from S3 → Encrypted with KMS
-3. Response logged to CloudTrail → Encrypted with KMS
+**Data Flow Example (Bedrock Inference)**:
+1. Application invokes Bedrock via VPC endpoint → IAM verifies identity
+2. Bedrock retrieves model from S3 via private gateway → KMS decrypts model
+3. Inference result returned over encrypted channel → CloudTrail logs operation
 
-### 5. Data Security Zone (Solid Border)
-**Purpose**: Encrypted data storage with versioning and backup
+### Data Security Zone
+
+**Purpose**: Encrypted data storage with versioning, immutability, and backup
 
 **Services**:
-- **S3 Training Data**: Raw and processed training datasets
-- **S3 Models**: Trained model artifacts
-- **DynamoDB**: AI metadata, training jobs, inference logs
+- **S3 Buckets**: Training data and model artifacts (SSE-KMS with versioning)
+- **DynamoDB**: AI metadata and inference logs (PITR enabled)
 
 **Trust Model**: All data encrypted at rest and in transit
 
 **Zero Trust Implementation**:
-- S3 buckets block all public access (4 settings)
-- Bucket policies enforce HTTPS-only access
-- Separate KMS CMK per S3 bucket
-- S3 versioning enabled for data recovery
-- DynamoDB point-in-time recovery (PITR) enabled
+- S3 buckets block all public access (all 4 settings enabled)
+- Bucket policies enforce HTTPS-only access (aws:SecureTransport condition)
+- Separate KMS CMK per S3 bucket (blast radius containment)
+- S3 versioning enabled for data recovery (accidental deletion protection)
+- DynamoDB point-in-time recovery enabled (5-minute RPO)
 - All access requires IAM authentication + KMS decrypt permission
 
-**Data Flow**:
-1. Application requests data from S3
-2. IAM verifies identity and checks policy
-3. S3 calls KMS to decrypt data
-4. KMS checks key policy and grants permission
-5. Encrypted data returned to application
-6. All operations logged to CloudTrail
+**Encrypted Data Flow**:
+1. Application requests data from S3 → IAM verifies identity
+2. S3 bucket policy checks request → Enforces HTTPS and VPC endpoint
+3. S3 calls KMS to decrypt data → KMS checks key policy
+4. Encrypted data returned to application → TLS 1.3 in transit
+5. All operations logged to CloudTrail → Immutable audit trail
 
 ---
 
