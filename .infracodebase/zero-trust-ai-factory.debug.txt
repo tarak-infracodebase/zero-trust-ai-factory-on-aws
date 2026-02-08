@@ -1,367 +1,972 @@
 # Debug Log - zero-trust-ai-factory.json
-# New request at 2026-02-08T10:45:07.969Z
+# New request at 2026-02-08T11:44:13.549Z
 ============================================================
 
-[2026-02-08T10:45:07.969Z] modify_diagram
+[2026-02-08T11:44:13.549Z] modify_diagram
 
 ## AGENT REASONING
-Creating architecture diagram for AWS Zero Trust AI Factory using suggested layout positions. This diagram shows the complete infrastructure with VPC isolation, private connectivity via VPC endpoints, and comprehensive security monitoring.
+Creating enterprise-grade Zero Trust architecture diagram showing multi-account structure, trust boundaries, and private-by-default design. Using suggest_layout positions for optimal organization.
 
 ## AGENT INPUT
 {
   "nodes": [
     {
-      "id": "region",
-      "x": 880,
-      "y": 300,
-      "width": 1540,
-      "height": 1040
+      "id": "aws_org",
+      "x": 0,
+      "y": 0,
+      "width": 1720,
+      "height": 4040
     },
     {
-      "id": "vpc",
-      "x": 90,
+      "id": "mgmt_account",
+      "x": 590,
       "y": 90,
-      "width": 1360,
-      "height": 860
+      "width": 540,
+      "height": 380
     },
     {
-      "id": "private_subnet",
+      "id": "org_svc",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "sso",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "security_account",
+      "x": 590,
+      "y": 570,
+      "width": 540,
+      "height": 680
+    },
+    {
+      "id": "security_hub",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "guardduty",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "cloudtrail",
+      "x": 90,
+      "y": 390
+    },
+    {
+      "id": "ai_account",
+      "x": 90,
+      "y": 1350,
+      "width": 1540,
+      "height": 2600
+    },
+    {
+      "id": "control_plane",
       "x": 90,
       "y": 90,
       "width": 540,
       "height": 380
     },
     {
-      "id": "endpoint_subnet",
+      "id": "iam_cp",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "kms_cp",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "vpc_boundary",
       "x": 730,
+      "y": 90,
+      "width": 720,
+      "height": 2420
+    },
+    {
+      "id": "connectivity_zone",
+      "x": 90,
       "y": 90,
       "width": 540,
       "height": 680
     },
     {
-      "id": "sagemaker",
+      "id": "vpce_bedrock",
       "x": 90,
       "y": 90
     },
     {
-      "id": "opensearch",
+      "id": "vpce_sagemaker",
       "x": 310,
       "y": 90
     },
     {
-      "id": "vpc_endpoint_bedrock",
+      "id": "vpce_s3",
       "x": 90,
-      "y": 90
-    },
-    {
-      "id": "vpc_endpoint_s3",
-      "x": 310,
-      "y": 90
-    },
-    {
-      "id": "vpc_endpoint_dynamodb",
-      "x": 135,
       "y": 390
     },
     {
-      "id": "s3",
-      "x": 1590,
-      "y": 0
-    },
-    {
-      "id": "dynamodb",
-      "x": 2520,
-      "y": 0
+      "id": "execution_zone",
+      "x": 90,
+      "y": 870,
+      "width": 540,
+      "height": 680
     },
     {
       "id": "bedrock",
-      "x": 2740,
-      "y": 0
+      "x": 310,
+      "y": 90
     },
     {
-      "id": "kms",
-      "x": 0,
-      "y": 0
+      "id": "sagemaker",
+      "x": 310,
+      "y": 390
     },
     {
-      "id": "cloudwatch",
-      "x": 660,
-      "y": 0
+      "id": "opensearch",
+      "x": 90,
+      "y": 90
     },
     {
-      "id": "cloudtrail",
-      "x": 220,
-      "y": 0
+      "id": "data_zone",
+      "x": 90,
+      "y": 1650,
+      "width": 540,
+      "height": 680
     },
     {
-      "id": "guardduty",
-      "x": 440,
-      "y": 0
+      "id": "s3_training",
+      "x": 90,
+      "y": 390
     },
     {
-      "id": "security_hub",
-      "x": 2960,
-      "y": 0
+      "id": "s3_models",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "id": "dynamodb",
+      "x": 310,
+      "y": 90
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "source": "sagemaker",
-      "target": "vpc_endpoint_bedrock"
+      "source": "mgmt_account",
+      "target": "ai_account"
     },
     {
       "id": "e2",
-      "source": "sagemaker",
-      "target": "vpc_endpoint_s3"
+      "source": "security_account",
+      "target": "ai_account"
     },
     {
       "id": "e3",
-      "source": "sagemaker",
-      "target": "vpc_endpoint_dynamodb"
+      "source": "iam_cp",
+      "target": "execution_zone"
     },
     {
       "id": "e4",
-      "source": "sagemaker",
-      "target": "opensearch"
+      "source": "kms_cp",
+      "target": "data_zone"
     },
     {
       "id": "e5",
-      "source": "vpc_endpoint_bedrock",
+      "source": "vpce_bedrock",
       "target": "bedrock"
     },
     {
       "id": "e6",
-      "source": "vpc_endpoint_s3",
-      "target": "s3"
+      "source": "vpce_sagemaker",
+      "target": "sagemaker"
     },
     {
       "id": "e7",
-      "source": "vpc_endpoint_dynamodb",
-      "target": "dynamodb"
+      "source": "vpce_s3",
+      "target": "s3_training"
     },
     {
       "id": "e8",
-      "source": "kms",
-      "target": "s3"
+      "source": "bedrock",
+      "target": "s3_models"
     },
     {
       "id": "e9",
-      "source": "kms",
-      "target": "dynamodb"
+      "source": "sagemaker",
+      "target": "s3_training"
     },
     {
       "id": "e10",
-      "source": "kms",
-      "target": "opensearch"
-    },
-    {
-      "id": "e11",
-      "source": "cloudtrail",
-      "target": "s3"
-    },
-    {
-      "id": "e12",
-      "source": "guardduty",
-      "target": "security_hub"
+      "source": "opensearch",
+      "target": "dynamodb"
     }
   ]
 }
 
 ## CURRENT STATE
-Nodes (17):
-  region: rel(880, 300) abs(880, 300) [1520x990]
-  vpc: rel(90, 90) abs(970, 390) [1340x810] parent=region
+Nodes (35):
+  region: rel(880, 300) abs(880, 300) [1520x992]
+  vpc: rel(90, 90) abs(970, 390) [1340x812] parent=region
   private_subnet: rel(90, 90) abs(1060, 480) [520x330] parent=vpc
-  endpoint_subnet: rel(730, 90) abs(1700, 480) [520x630] parent=vpc
-  sagemaker: rel(90, 90) abs(1150, 570) [120x150] parent=private_subnet
-  opensearch: rel(310, 90) abs(1370, 570) [120x150] parent=private_subnet
+  endpoint_subnet: rel(730, 90) abs(1700, 480) [520x632] parent=vpc
+  sagemaker: rel(310, 390) abs(1220, 2700) [120x150] parent=execution_zone
+  opensearch: rel(90, 90) abs(1000, 2400) [120x150] parent=execution_zone
   vpc_endpoint_bedrock: rel(90, 90) abs(1790, 570) [120x150] parent=endpoint_subnet
   vpc_endpoint_s3: rel(310, 90) abs(2010, 570) [120x150] parent=endpoint_subnet
-  vpc_endpoint_dynamodb: rel(135, 390) abs(1835, 870) [120x150] parent=endpoint_subnet
-  s3: rel(1590, 0) abs(1590, 0) [120x150]
-  dynamodb: rel(2520, 0) abs(2520, 0) [120x150]
-  bedrock: rel(2740, 0) abs(2740, 0) [120x150]
-  kms: rel(0, 0) abs(0, 0) [120x150]
-  cloudwatch: rel(660, 0) abs(660, 0) [120x150]
-  cloudtrail: rel(220, 0) abs(220, 0) [120x150]
-  guardduty: rel(440, 0) abs(440, 0) [120x150]
-  security_hub: rel(2960, 0) abs(2960, 0) [120x150]
+  vpc_endpoint_dynamodb: rel(144, 392) abs(1844, 872) [120x150] parent=endpoint_subnet
+  s3: rel(2010, 0) abs(2010, 0) [120x150]
+  dynamodb: rel(310, 90) abs(1220, 3180) [120x150] parent=data_zone
+  bedrock: rel(310, 90) abs(1220, 2400) [120x150] parent=execution_zone
+  kms: rel(4, 0) abs(4, 0) [120x150]
+  cloudwatch: rel(278, 330) abs(278, 330) [120x150]
+  cloudtrail: rel(90, 390) abs(680, 960) [120x150] parent=security_account
+  guardduty: rel(310, 90) abs(900, 660) [120x150] parent=security_account
+  security_hub: rel(90, 90) abs(680, 660) [120x150] parent=security_account
+  aws_org: rel(0, 0) abs(0, 0) [1700x3990]
+  mgmt_account: rel(590, 90) abs(590, 90) [520x330] parent=aws_org
+  org_svc: rel(90, 90) abs(680, 180) [120x150] parent=mgmt_account
+  sso: rel(310, 90) abs(900, 180) [120x150] parent=mgmt_account
+  security_account: rel(590, 570) abs(590, 570) [520x630] parent=aws_org
+  ai_account: rel(90, 1350) abs(90, 1350) [1520x2550] parent=aws_org
+  control_plane: rel(90, 90) abs(180, 1440) [520x330] parent=ai_account
+  iam_cp: rel(90, 90) abs(270, 1530) [120x150] parent=control_plane
+  kms_cp: rel(310, 90) abs(490, 1530) [120x150] parent=control_plane
+  vpc_boundary: rel(730, 90) abs(820, 1440) [700x2370] parent=ai_account
+  connectivity_zone: rel(90, 90) abs(910, 1530) [520x630] parent=vpc_boundary
+  vpce_bedrock: rel(90, 90) abs(1000, 1620) [120x150] parent=connectivity_zone
+  vpce_sagemaker: rel(310, 90) abs(1220, 1620) [120x150] parent=connectivity_zone
+  vpce_s3: rel(90, 390) abs(1000, 1920) [120x150] parent=connectivity_zone
+  execution_zone: rel(90, 870) abs(910, 2310) [520x630] parent=vpc_boundary
+  data_zone: rel(90, 1650) abs(910, 3090) [520x630] parent=vpc_boundary
+  s3_training: rel(90, 390) abs(1000, 3480) [120x150] parent=data_zone
+  s3_models: rel(90, 90) abs(1000, 3180) [120x150] parent=data_zone
 
 Edges (12):
-  e1: sagemaker -> vpc_endpoint_bedrock
-  e2: sagemaker -> vpc_endpoint_s3
-  e3: sagemaker -> vpc_endpoint_dynamodb
-  e4: sagemaker -> opensearch
-  e5: vpc_endpoint_bedrock -> bedrock
-  e6: vpc_endpoint_s3 -> s3
-  e7: vpc_endpoint_dynamodb -> dynamodb
-  e8: kms -> s3
-  e9: kms -> dynamodb
-  e10: kms -> opensearch
+  e1: mgmt_account -> ai_account
+  e2: security_account -> ai_account
+  e3: iam_cp -> execution_zone
+  e4: kms_cp -> data_zone
+  e5: vpce_bedrock -> bedrock
+  e6: vpce_sagemaker -> sagemaker
+  e7: vpce_s3 -> s3_training
+  e8: bedrock -> s3_models
+  e9: sagemaker -> s3_training
+  e10: opensearch -> dynamodb
   e11: cloudtrail -> s3
   e12: guardduty -> security_hub
 
 ## VALIDATION SUMMARY
-Status: 0 errors, 2 warnings
+Status: 3 errors, 10 warnings
 
 ## RESPONSE SENT TO AGENT
 ```
 ## Diagram Modified: zero-trust-ai-factory.json
 
 **Changes:**
-- Created node 'region'
-- Created node 'vpc'
-- Created node 'private_subnet'
-- Created node 'endpoint_subnet'
-- Created node 'sagemaker'
-- Created node 'opensearch'
-- Created node 'vpc_endpoint_bedrock'
-- Created node 'vpc_endpoint_s3'
-- Created node 'vpc_endpoint_dynamodb'
-- Created node 's3'
-- Created node 'dynamodb'
-- Created node 'bedrock'
-- Created node 'kms'
-- Created node 'cloudwatch'
-- Created node 'cloudtrail'
-- Created node 'guardduty'
-- Created node 'security_hub'
-- Created edge 'e1'
-- Created edge 'e2'
-- Created edge 'e3'
-- Created edge 'e4'
-- Created edge 'e5'
-- Created edge 'e6'
-- Created edge 'e7'
-- Created edge 'e8'
-- Created edge 'e9'
-- Created edge 'e10'
-- Created edge 'e11'
-- Created edge 'e12'
-- Auto-resized containers: private_subnet, endpoint_subnet, vpc, region
-- **Alignment check needed**: Container resize may have shifted internal nodes. Verify alignment with external nodes: 'bedrock', 's3', 'dynamodb', 'kms'
+- Created node 'aws_org'
+- Created node 'mgmt_account'
+- Created node 'org_svc'
+- Created node 'sso'
+- Created node 'security_account'
+- Updated node 'security_hub'
+- Updated node 'guardduty'
+- Updated node 'cloudtrail'
+- Created node 'ai_account'
+- Created node 'control_plane'
+- Created node 'iam_cp'
+- Created node 'kms_cp'
+- Created node 'vpc_boundary'
+- Created node 'connectivity_zone'
+- Created node 'vpce_bedrock'
+- Created node 'vpce_sagemaker'
+- Created node 'vpce_s3'
+- Created node 'execution_zone'
+- Updated node 'bedrock'
+- Updated node 'sagemaker'
+- Updated node 'opensearch'
+- Created node 'data_zone'
+- Created node 's3_training'
+- Created node 's3_models'
+- Updated node 'dynamodb'
+- Updated edge 'e1'
+- Updated edge 'e2'
+- Updated edge 'e3'
+- Updated edge 'e4'
+- Updated edge 'e5'
+- Updated edge 'e6'
+- Updated edge 'e7'
+- Updated edge 'e8'
+- Updated edge 'e9'
+- Updated edge 'e10'
+- Auto-resized containers: connectivity_zone, execution_zone, data_zone, control_plane, vpc_boundary, mgmt_account, security_account, ai_account, aws_org
+- **Alignment check needed**: Container resize may have shifted internal nodes. Verify alignment with external nodes: 's3'
 
-### Current State (17 nodes, 12 edges)
+### Current State (35 nodes, 12 edges)
 
 **Root Nodes:**
-- kms: (0, 0)
-- cloudtrail: (220, 0)
-- guardduty: (440, 0)
-- cloudwatch: (660, 0)
-- region: (880, 300) [1520x990]
-- s3: (1590, 0)
-- dynamodb: (2520, 0)
-- bedrock: (2740, 0)
-- security_hub: (2960, 0)
+- aws_org: (0, 0) [1700x3990]
+- kms: (4, 0)
+- cloudwatch: (278, 330)
+- region: (880, 300) [1520x992]
+- s3: (2010, 0)
 
 **Child Nodes (relative → absolute):**
 In region:
-  - vpc: (90, 90) → abs (970, 390) [1340x810]
+  - vpc: (90, 90) → abs (970, 390) [1340x812]
 In vpc:
   - private_subnet: (90, 90) → abs (1060, 480) [520x330]
-  - endpoint_subnet: (730, 90) → abs (1700, 480) [520x630]
-In private_subnet:
-  - sagemaker: (90, 90) → abs (1150, 570)
-  - opensearch: (310, 90) → abs (1370, 570)
+  - endpoint_subnet: (730, 90) → abs (1700, 480) [520x632]
+In execution_zone:
+  - opensearch: (90, 90) → abs (1000, 2400)
+  - bedrock: (310, 90) → abs (1220, 2400)
+  - sagemaker: (310, 390) → abs (1220, 2700)
 In endpoint_subnet:
   - vpc_endpoint_bedrock: (90, 90) → abs (1790, 570)
-  - vpc_endpoint_dynamodb: (135, 390) → abs (1835, 870)
+  - vpc_endpoint_dynamodb: (144, 392) → abs (1844, 872)
   - vpc_endpoint_s3: (310, 90) → abs (2010, 570)
+In data_zone:
+  - s3_models: (90, 90) → abs (1000, 3180)
+  - s3_training: (90, 390) → abs (1000, 3480)
+  - dynamodb: (310, 90) → abs (1220, 3180)
+In security_account:
+  - security_hub: (90, 90) → abs (680, 660)
+  - cloudtrail: (90, 390) → abs (680, 960)
+  - guardduty: (310, 90) → abs (900, 660)
+In aws_org:
+  - ai_account: (90, 1350) → abs (90, 1350) [1520x2550]
+  - mgmt_account: (590, 90) → abs (590, 90) [520x330]
+  - security_account: (590, 570) → abs (590, 570) [520x630]
+In mgmt_account:
+  - org_svc: (90, 90) → abs (680, 180)
+  - sso: (310, 90) → abs (900, 180)
+In ai_account:
+  - control_plane: (90, 90) → abs (180, 1440) [520x330]
+  - vpc_boundary: (730, 90) → abs (820, 1440) [700x2370]
+In control_plane:
+  - iam_cp: (90, 90) → abs (270, 1530)
+  - kms_cp: (310, 90) → abs (490, 1530)
+In vpc_boundary:
+  - connectivity_zone: (90, 90) → abs (910, 1530) [520x630]
+  - execution_zone: (90, 870) → abs (910, 2310) [520x630]
+  - data_zone: (90, 1650) → abs (910, 3090) [520x630]
+In connectivity_zone:
+  - vpce_bedrock: (90, 90) → abs (1000, 1620)
+  - vpce_s3: (90, 390) → abs (1000, 1920)
+  - vpce_sagemaker: (310, 90) → abs (1220, 1620)
 
 **Edges:**
-- e1: sagemaker → vpc_endpoint_bedrock "Private"
-- e2: sagemaker → vpc_endpoint_s3 "Private"
-- e3: sagemaker → vpc_endpoint_dynamodb "Private"
-- e4: sagemaker → opensearch "HTTPS"
-- e5: vpc_endpoint_bedrock → bedrock "PrivateLink"
-- e6: vpc_endpoint_s3 → s3 "PrivateLink"
-- e7: vpc_endpoint_dynamodb → dynamodb "PrivateLink"
-- e8: kms → s3 "Encrypt"
-- e9: kms → dynamodb "Encrypt"
-- e10: kms → opensearch "Encrypt"
+- e1: mgmt_account → ai_account "Governs"
+- e2: security_account → ai_account "Monitors"
+- e3: iam_cp → execution_zone "Verify Identity"
+- e4: kms_cp → data_zone "Encrypt/Decrypt"
+- e5: vpce_bedrock → bedrock "Private API"
+- e6: vpce_sagemaker → sagemaker "Private API"
+- e7: vpce_s3 → s3_training "Private Access"
+- e8: bedrock → s3_models "Read Models"
+- e9: sagemaker → s3_training "Read Training Data"
+- e10: opensearch → dynamodb "Query Metadata"
 - e11: cloudtrail → s3 "Logs"
+- e12: guardduty → security_hub "Alerts"
+
+### Errors
+- Container 'region' (1 child) overlaps container 'aws_org' (3 children) by ~820px. Move container 'region' to x=1800 (right of 'aws_org') — all children move with it automatically, no child position changes needed
+- 'kms' overlaps container 'aws_org' by ~120px. Move 'kms' to x=1800 (right of 'aws_org')
+- 'cloudwatch' overlaps container 'aws_org' by ~120px. Move 'cloudwatch' to y=4090 (below 'aws_org')
+
+---
+**3 errors** — fix errors first
+
+**Look at the diagram image above.** Each error message tells you exactly where to move the node. Follow those suggestions to fix all errors in one call.
+
+
+✓ Saved to 'zero-trust-ai-factory.json' (13 issues to fix)
+```
+
+============================================================
+[2026-02-08T11:44:19.426Z] modify_diagram
+
+## AGENT REASONING
+Fixing overlaps by moving old region/kms/cloudwatch nodes outside the main Zero Trust architecture. These appear to be remnants from a previous diagram state.
+
+## AGENT INPUT
+{
+  "deleteNodeIds": [
+    "region",
+    "kms",
+    "cloudwatch",
+    "vpc",
+    "private_subnet",
+    "endpoint_subnet",
+    "vpc_endpoint_bedrock",
+    "vpc_endpoint_dynamodb",
+    "vpc_endpoint_s3",
+    "s3"
+  ]
+}
+
+## CURRENT STATE
+Nodes (25):
+  aws_org: rel(0, 0) abs(0, 0) [1700x3990]
+  ai_account: rel(90, 1350) abs(90, 1350) [1520x2550] parent=aws_org
+  vpc_boundary: rel(730, 90) abs(820, 1440) [700x2370] parent=ai_account
+  execution_zone: rel(90, 870) abs(910, 2310) [520x630] parent=vpc_boundary
+  sagemaker: rel(310, 390) abs(1220, 2700) [120x150] parent=execution_zone
+  opensearch: rel(90, 90) abs(1000, 2400) [120x150] parent=execution_zone
+  data_zone: rel(90, 1650) abs(910, 3090) [520x630] parent=vpc_boundary
+  dynamodb: rel(310, 90) abs(1220, 3180) [120x150] parent=data_zone
+  bedrock: rel(310, 90) abs(1220, 2400) [120x150] parent=execution_zone
+  security_account: rel(590, 570) abs(590, 570) [520x630] parent=aws_org
+  cloudtrail: rel(90, 390) abs(680, 960) [120x150] parent=security_account
+  guardduty: rel(310, 90) abs(900, 660) [120x150] parent=security_account
+  security_hub: rel(90, 90) abs(680, 660) [120x150] parent=security_account
+  mgmt_account: rel(590, 90) abs(590, 90) [520x330] parent=aws_org
+  org_svc: rel(90, 90) abs(680, 180) [120x150] parent=mgmt_account
+  sso: rel(310, 90) abs(900, 180) [120x150] parent=mgmt_account
+  control_plane: rel(90, 90) abs(180, 1440) [520x330] parent=ai_account
+  iam_cp: rel(90, 90) abs(270, 1530) [120x150] parent=control_plane
+  kms_cp: rel(310, 90) abs(490, 1530) [120x150] parent=control_plane
+  connectivity_zone: rel(90, 90) abs(910, 1530) [520x630] parent=vpc_boundary
+  vpce_bedrock: rel(90, 90) abs(1000, 1620) [120x150] parent=connectivity_zone
+  vpce_sagemaker: rel(310, 90) abs(1220, 1620) [120x150] parent=connectivity_zone
+  vpce_s3: rel(90, 390) abs(1000, 1920) [120x150] parent=connectivity_zone
+  s3_training: rel(90, 390) abs(1000, 3480) [120x150] parent=data_zone
+  s3_models: rel(90, 90) abs(1000, 3180) [120x150] parent=data_zone
+
+Edges (11):
+  e1: mgmt_account -> ai_account
+  e2: security_account -> ai_account
+  e3: iam_cp -> execution_zone
+  e4: kms_cp -> data_zone
+  e5: vpce_bedrock -> bedrock
+  e6: vpce_sagemaker -> sagemaker
+  e7: vpce_s3 -> s3_training
+  e8: bedrock -> s3_models
+  e9: sagemaker -> s3_training
+  e10: opensearch -> dynamodb
+  e12: guardduty -> security_hub
+
+## VALIDATION SUMMARY
+Status: 0 errors, 10 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: zero-trust-ai-factory.json
+
+**Changes:**
+- Deleted node 'region'
+- Deleted node 'kms'
+- Deleted node 'cloudwatch'
+- Deleted node 'vpc'
+- Deleted node 'private_subnet'
+- Deleted node 'endpoint_subnet'
+- Deleted node 'vpc_endpoint_bedrock'
+- Deleted node 'vpc_endpoint_dynamodb'
+- Deleted node 'vpc_endpoint_s3'
+- Deleted node 's3'
+
+### Current State (25 nodes, 11 edges)
+
+**Root Nodes:**
+- aws_org: (0, 0) [1700x3990]
+
+**Child Nodes (relative → absolute):**
+In aws_org:
+  - ai_account: (90, 1350) → abs (90, 1350) [1520x2550]
+  - mgmt_account: (590, 90) → abs (590, 90) [520x330]
+  - security_account: (590, 570) → abs (590, 570) [520x630]
+In ai_account:
+  - control_plane: (90, 90) → abs (180, 1440) [520x330]
+  - vpc_boundary: (730, 90) → abs (820, 1440) [700x2370]
+In vpc_boundary:
+  - connectivity_zone: (90, 90) → abs (910, 1530) [520x630]
+  - execution_zone: (90, 870) → abs (910, 2310) [520x630]
+  - data_zone: (90, 1650) → abs (910, 3090) [520x630]
+In execution_zone:
+  - opensearch: (90, 90) → abs (1000, 2400)
+  - bedrock: (310, 90) → abs (1220, 2400)
+  - sagemaker: (310, 390) → abs (1220, 2700)
+In data_zone:
+  - s3_models: (90, 90) → abs (1000, 3180)
+  - s3_training: (90, 390) → abs (1000, 3480)
+  - dynamodb: (310, 90) → abs (1220, 3180)
+In security_account:
+  - security_hub: (90, 90) → abs (680, 660)
+  - cloudtrail: (90, 390) → abs (680, 960)
+  - guardduty: (310, 90) → abs (900, 660)
+In mgmt_account:
+  - org_svc: (90, 90) → abs (680, 180)
+  - sso: (310, 90) → abs (900, 180)
+In control_plane:
+  - iam_cp: (90, 90) → abs (270, 1530)
+  - kms_cp: (310, 90) → abs (490, 1530)
+In connectivity_zone:
+  - vpce_bedrock: (90, 90) → abs (1000, 1620)
+  - vpce_s3: (90, 390) → abs (1000, 1920)
+  - vpce_sagemaker: (310, 90) → abs (1220, 1620)
+
+**Edges:**
+- e1: mgmt_account → ai_account "Governs"
+- e2: security_account → ai_account "Monitors"
+- e3: iam_cp → execution_zone "Verify Identity"
+- e4: kms_cp → data_zone "Encrypt/Decrypt"
+- e5: vpce_bedrock → bedrock "Private API"
+- e6: vpce_sagemaker → sagemaker "Private API"
+- e7: vpce_s3 → s3_training "Private Access"
+- e8: bedrock → s3_models "Read Models"
+- e9: sagemaker → s3_training "Read Training Data"
+- e10: opensearch → dynamodb "Query Metadata"
 - e12: guardduty → security_hub "Alerts"
 
 ---
 **Layout valid** — no errors
 
 
-✓ Saved to 'zero-trust-ai-factory.json' (2 issues to fix)
+✓ Saved to 'zero-trust-ai-factory.json' (10 issues to fix)
 ```
 
 ============================================================
-[2026-02-08T10:45:11.940Z] review_diagram
+[2026-02-08T11:44:27.384Z] review_diagram
 
 ## QUALITY REVIEW
-Score: 88/110 (80% — Good)
-Complexity: medium with 17 nodes and 12 edges
-Target: 88/110 (80%)
+Score: 71/110 (65% — Fair)
+Complexity: complex with 25 nodes and 11 edges
+Target: 77/110 (70%)
 
-  Edge Straightness: 15/25 — 7/12 edges (58%) are perfectly straight (axis-aligned)
-  Edge Crossings: 13/15 — 2 crossings out of 12 edges (16.7% rate)
-  Edge-Node Overlap: 6/15 — 7 overlaps out of 12 edges (58.3% rate)
+  Edge Straightness: 11/25 — 5/11 edges (45%) are perfectly straight (axis-aligned)
+  Edge Crossings: 0/15 — 12 crossings out of 11 edges (109.1% rate)
+  Edge-Node Overlap: 10/15 — 4 overlaps out of 11 edges (36.4% rate)
   Container Correctness: 15/15 — All containers have children
-  Spacing Consistency: 15/15 — Very good spacing consistency (σ = 23px)
+  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
   Node/Container Overlap: 15/15 — No overlapping nodes or containers
-  Composition: 10/10 — Good aspect ratio 2.4:1
+  Composition: 5/10 — Extreme aspect ratio 0.4:1 (-5 pts)
 
-Actionable Suggestions (16):
-  1. Edge 'sagemaker' → 'vpc_endpoint_dynamodb' ("Private") is diagonal. Move 'sagemaker' to y=240 and 'vpc_endpoint_dynamodb' to y=240 to align horizontally.
-  2. Edge 'vpc_endpoint_bedrock' → 'bedrock' ("PrivateLink") is diagonal. Move 'vpc_endpoint_bedrock' to y=-195 and 'bedrock' to y=285 to align horizontally.
-  3. Edge 'vpc_endpoint_s3' → 's3' ("PrivateLink") is diagonal. Move 'vpc_endpoint_s3' to x=100 and 's3' to x=1800 to align vertically.
-  4. Edge 'vpc_endpoint_dynamodb' → 'dynamodb' ("PrivateLink") is diagonal. Move 'vpc_endpoint_dynamodb' to x=478 and 'dynamodb' to x=2178 to align vertically.
-  5. Edge 'kms' → 'opensearch' ("Encrypt") is diagonal. Move 'kms' to y=285 and 'opensearch' to y=-195 to align horizontally.
-  6. Edge 'vpc_endpoint_bedrock' → 'bedrock' crosses 'vpc_endpoint_s3' → 's3'. Rearrange nodes to eliminate this crossing.
-  7. Edge 'vpc_endpoint_bedrock' → 'bedrock' crosses 'vpc_endpoint_dynamodb' → 'dynamodb'. Rearrange nodes to eliminate this crossing.
-  8. 's3' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  9. 'dynamodb' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  10. 'bedrock' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  11. 'kms' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  12. 'cloudwatch' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  13. 'cloudtrail' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  14. 'guardduty' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  15. 'security_hub' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-  16. Spacing is inconsistent: gaps range from 100px to 2840px (CV=0.93). Aim for uniform spacing between siblings.
+Actionable Suggestions (10):
+  1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+  2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+  3. Edge 'vpce_bedrock' → 'bedrock' ("Private API") is diagonal. Move 'vpce_bedrock' to x=200 and 'bedrock' to x=200 to align vertically.
+  4. Edge 'bedrock' → 's3_models' ("Read Models") is diagonal. Move 'bedrock' to x=200 and 's3_models' to x=200 to align vertically.
+  5. Edge 'sagemaker' → 's3_training' ("Read Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_training' to x=200 to align vertically.
+  6. Edge 'opensearch' → 'dynamodb' ("Query Metadata") is diagonal. Move 'opensearch' to x=200 and 'dynamodb' to x=200 to align vertically.
+  7. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+  8. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+  9. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+  10. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
 
 ## RESPONSE SENT TO AGENT
 ```
-## Diagram Quality Review: Zero Trust Enterprise AI Factory on AWS
+## Diagram Quality Review: Zero Trust AI Factory on AWS
 
-**Score: 88/110 (80% — Good)**
+**Score: 71/110 (65% — Fair)**
 
-**Complexity:** medium with 17 nodes and 12 edges
-**Target Score:** 88/110 (80%)
+**Complexity:** complex with 25 nodes and 11 edges
+**Target Score:** 77/110 (70%)
 
 | Check | Score | Reason | Weight |
 |-------|-------|--------|--------|
-| Edge Straightness | 15/25 | 7/12 edges (58%) are perfectly straight (axis-aligned) | 25% |
-| Edge Crossings | 13/15 | 2 crossings out of 12 edges (16.7% rate) | 15% |
-| Edge-Node Overlap | 6/15 | 7 overlaps out of 12 edges (58.3% rate) | 15% |
+| Edge Straightness | 11/25 | 5/11 edges (45%) are perfectly straight (axis-aligned) | 25% |
+| Edge Crossings | 0/15 | 12 crossings out of 11 edges (109.1% rate) | 15% |
+| Edge-Node Overlap | 10/15 | 4 overlaps out of 11 edges (36.4% rate) | 15% |
 | Container Correctness | 15/15 | All containers have children | 15% |
-| Spacing Consistency | 15/15 | Very good spacing consistency (σ = 23px) | 15% |
+| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
 | Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
-| Composition | 10/10 | Good aspect ratio 2.4:1 | 10% |
+| Composition | 5/10 | Extreme aspect ratio 0.4:1 (-5 pts) | 10% |
 
-### Actionable Suggestions (16)
+### Actionable Suggestions (10)
 
-1. Edge 'sagemaker' → 'vpc_endpoint_dynamodb' ("Private") is diagonal. Move 'sagemaker' to y=240 and 'vpc_endpoint_dynamodb' to y=240 to align horizontally.
-2. Edge 'vpc_endpoint_bedrock' → 'bedrock' ("PrivateLink") is diagonal. Move 'vpc_endpoint_bedrock' to y=-195 and 'bedrock' to y=285 to align horizontally.
-3. Edge 'vpc_endpoint_s3' → 's3' ("PrivateLink") is diagonal. Move 'vpc_endpoint_s3' to x=100 and 's3' to x=1800 to align vertically.
-4. Edge 'vpc_endpoint_dynamodb' → 'dynamodb' ("PrivateLink") is diagonal. Move 'vpc_endpoint_dynamodb' to x=478 and 'dynamodb' to x=2178 to align vertically.
-5. Edge 'kms' → 'opensearch' ("Encrypt") is diagonal. Move 'kms' to y=285 and 'opensearch' to y=-195 to align horizontally.
-6. Edge 'vpc_endpoint_bedrock' → 'bedrock' crosses 'vpc_endpoint_s3' → 's3'. Rearrange nodes to eliminate this crossing.
-7. Edge 'vpc_endpoint_bedrock' → 'bedrock' crosses 'vpc_endpoint_dynamodb' → 'dynamodb'. Rearrange nodes to eliminate this crossing.
-8. 's3' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-9. 'dynamodb' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-10. 'bedrock' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-11. 'kms' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-12. 'cloudwatch' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-13. 'cloudtrail' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-14. 'guardduty' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-15. 'security_hub' is a resource node floating outside all containers. Consider whether it belongs inside one of: region, vpc, private_subnet, endpoint_subnet.
-16. Spacing is inconsistent: gaps range from 100px to 2840px (CV=0.93). Aim for uniform spacing between siblings.
+1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+3. Edge 'vpce_bedrock' → 'bedrock' ("Private API") is diagonal. Move 'vpce_bedrock' to x=200 and 'bedrock' to x=200 to align vertically.
+4. Edge 'bedrock' → 's3_models' ("Read Models") is diagonal. Move 'bedrock' to x=200 and 's3_models' to x=200 to align vertically.
+5. Edge 'sagemaker' → 's3_training' ("Read Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_training' to x=200 to align vertically.
+6. Edge 'opensearch' → 'dynamodb' ("Query Metadata") is diagonal. Move 'opensearch' to x=200 and 'dynamodb' to x=200 to align vertically.
+7. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+8. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+9. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+10. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
 
-**Optional:** Score meets or exceeds target, but fixing the suggestions above would further improve the diagram.
+**Action needed:** Score (71) is 6 points below target (77) for complex diagrams. Fix the top suggestions above before finalizing.
+
+```
+
+============================================================
+[2026-02-08T11:44:42.526Z] modify_diagram
+
+## AGENT REASONING
+Applying align_execution_column layout to create vertical alignment between VPC endpoints and their target services, creating straight edges and reducing diagonal connections.
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "opensearch",
+      "x": 310,
+      "y": 90
+    },
+    {
+      "id": "bedrock",
+      "x": 90,
+      "y": 90
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (25):
+  aws_org: rel(0, 0) abs(0, 0) [1700x3990]
+  ai_account: rel(90, 1350) abs(90, 1350) [1520x2550] parent=aws_org
+  vpc_boundary: rel(730, 90) abs(820, 1440) [700x2370] parent=ai_account
+  execution_zone: rel(90, 870) abs(910, 2310) [520x630] parent=vpc_boundary
+  sagemaker: rel(310, 390) abs(1220, 2700) [120x150] parent=execution_zone
+  opensearch: rel(310, 90) abs(1220, 2400) [120x150] parent=execution_zone
+  data_zone: rel(90, 1650) abs(910, 3090) [520x630] parent=vpc_boundary
+  dynamodb: rel(310, 90) abs(1220, 3180) [120x150] parent=data_zone
+  bedrock: rel(90, 90) abs(1000, 2400) [120x150] parent=execution_zone
+  security_account: rel(590, 570) abs(590, 570) [520x630] parent=aws_org
+  cloudtrail: rel(90, 390) abs(680, 960) [120x150] parent=security_account
+  guardduty: rel(310, 90) abs(900, 660) [120x150] parent=security_account
+  security_hub: rel(90, 90) abs(680, 660) [120x150] parent=security_account
+  mgmt_account: rel(590, 90) abs(590, 90) [520x330] parent=aws_org
+  org_svc: rel(90, 90) abs(680, 180) [120x150] parent=mgmt_account
+  sso: rel(310, 90) abs(900, 180) [120x150] parent=mgmt_account
+  control_plane: rel(90, 90) abs(180, 1440) [520x330] parent=ai_account
+  iam_cp: rel(90, 90) abs(270, 1530) [120x150] parent=control_plane
+  kms_cp: rel(310, 90) abs(490, 1530) [120x150] parent=control_plane
+  connectivity_zone: rel(90, 90) abs(910, 1530) [520x630] parent=vpc_boundary
+  vpce_bedrock: rel(90, 90) abs(1000, 1620) [120x150] parent=connectivity_zone
+  vpce_sagemaker: rel(310, 90) abs(1220, 1620) [120x150] parent=connectivity_zone
+  vpce_s3: rel(90, 390) abs(1000, 1920) [120x150] parent=connectivity_zone
+  s3_training: rel(90, 390) abs(1000, 3480) [120x150] parent=data_zone
+  s3_models: rel(90, 90) abs(1000, 3180) [120x150] parent=data_zone
+
+Edges (11):
+  e1: mgmt_account -> ai_account
+  e2: security_account -> ai_account
+  e3: iam_cp -> execution_zone
+  e4: kms_cp -> data_zone
+  e5: vpce_bedrock -> bedrock
+  e6: vpce_sagemaker -> sagemaker
+  e7: vpce_s3 -> s3_training
+  e8: bedrock -> s3_models
+  e9: sagemaker -> s3_training
+  e10: opensearch -> dynamodb
+  e12: guardduty -> security_hub
+
+## VALIDATION SUMMARY
+Status: 0 errors, 5 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: zero-trust-ai-factory.json
+
+**Changes:**
+- Updated node 'opensearch'
+- Updated node 'bedrock'
+
+### Current State (25 nodes, 11 edges)
+
+**Root Nodes:**
+- aws_org: (0, 0) [1700x3990]
+
+**Child Nodes (relative → absolute):**
+In aws_org:
+  - ai_account: (90, 1350) → abs (90, 1350) [1520x2550]
+  - mgmt_account: (590, 90) → abs (590, 90) [520x330]
+  - security_account: (590, 570) → abs (590, 570) [520x630]
+In ai_account:
+  - control_plane: (90, 90) → abs (180, 1440) [520x330]
+  - vpc_boundary: (730, 90) → abs (820, 1440) [700x2370]
+In vpc_boundary:
+  - connectivity_zone: (90, 90) → abs (910, 1530) [520x630]
+  - execution_zone: (90, 870) → abs (910, 2310) [520x630]
+  - data_zone: (90, 1650) → abs (910, 3090) [520x630]
+In execution_zone:
+  - bedrock: (90, 90) → abs (1000, 2400)
+  - opensearch: (310, 90) → abs (1220, 2400)
+  - sagemaker: (310, 390) → abs (1220, 2700)
+In data_zone:
+  - s3_models: (90, 90) → abs (1000, 3180)
+  - s3_training: (90, 390) → abs (1000, 3480)
+  - dynamodb: (310, 90) → abs (1220, 3180)
+In security_account:
+  - security_hub: (90, 90) → abs (680, 660)
+  - cloudtrail: (90, 390) → abs (680, 960)
+  - guardduty: (310, 90) → abs (900, 660)
+In mgmt_account:
+  - org_svc: (90, 90) → abs (680, 180)
+  - sso: (310, 90) → abs (900, 180)
+In control_plane:
+  - iam_cp: (90, 90) → abs (270, 1530)
+  - kms_cp: (310, 90) → abs (490, 1530)
+In connectivity_zone:
+  - vpce_bedrock: (90, 90) → abs (1000, 1620)
+  - vpce_s3: (90, 390) → abs (1000, 1920)
+  - vpce_sagemaker: (310, 90) → abs (1220, 1620)
+
+**Edges:**
+- e1: mgmt_account → ai_account "Governs"
+- e2: security_account → ai_account "Monitors"
+- e3: iam_cp → execution_zone "Verify Identity"
+- e4: kms_cp → data_zone "Encrypt/Decrypt"
+- e5: vpce_bedrock → bedrock "Private API"
+- e6: vpce_sagemaker → sagemaker "Private API"
+- e7: vpce_s3 → s3_training "Private Access"
+- e8: bedrock → s3_models "Read Models"
+- e9: sagemaker → s3_training "Read Training Data"
+- e10: opensearch → dynamodb "Query Metadata"
+- e12: guardduty → security_hub "Alerts"
+
+---
+**Layout valid** — no errors
+
+
+✓ Saved to 'zero-trust-ai-factory.json' (5 issues to fix)
+```
+
+============================================================
+[2026-02-08T11:44:45.551Z] review_diagram
+
+## QUALITY REVIEW
+Score: 75/110 (68% — Fair)
+Complexity: complex with 25 nodes and 11 edges
+Target: 77/110 (70%)
+
+  Edge Straightness: 18/25 — 8/11 edges (73%) are perfectly straight (axis-aligned)
+  Edge Crossings: 0/15 — 11 crossings out of 11 edges (100.0% rate)
+  Edge-Node Overlap: 7/15 — 6 overlaps out of 11 edges (54.5% rate)
+  Container Correctness: 15/15 — All containers have children
+  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
+  Node/Container Overlap: 15/15 — No overlapping nodes or containers
+  Composition: 5/10 — Extreme aspect ratio 0.4:1 (-5 pts)
+
+Actionable Suggestions (7):
+  1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+  2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+  3. Edge 'sagemaker' → 's3_training' ("Read Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_training' to x=200 to align vertically.
+  4. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+  5. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+  6. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+  7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Quality Review: Zero Trust AI Factory on AWS
+
+**Score: 75/110 (68% — Fair)**
+
+**Complexity:** complex with 25 nodes and 11 edges
+**Target Score:** 77/110 (70%)
+
+| Check | Score | Reason | Weight |
+|-------|-------|--------|--------|
+| Edge Straightness | 18/25 | 8/11 edges (73%) are perfectly straight (axis-aligned) | 25% |
+| Edge Crossings | 0/15 | 11 crossings out of 11 edges (100.0% rate) | 15% |
+| Edge-Node Overlap | 7/15 | 6 overlaps out of 11 edges (54.5% rate) | 15% |
+| Container Correctness | 15/15 | All containers have children | 15% |
+| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
+| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
+| Composition | 5/10 | Extreme aspect ratio 0.4:1 (-5 pts) | 10% |
+
+### Actionable Suggestions (7)
+
+1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+3. Edge 'sagemaker' → 's3_training' ("Read Training Data") is diagonal. Move 'sagemaker' to x=200 and 's3_training' to x=200 to align vertically.
+4. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+5. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+6. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
+
+**Action needed:** Score (75) is 2 points below target (77) for complex diagrams. Fix the top suggestions above before finalizing.
+
+```
+
+============================================================
+[2026-02-08T11:44:51.390Z] modify_diagram
+
+## AGENT REASONING
+Aligning s3_training with sagemaker to create a vertical edge and improve edge straightness score.
+
+## AGENT INPUT
+{
+  "nodes": [
+    {
+      "id": "s3_training",
+      "x": 310,
+      "y": 390
+    }
+  ]
+}
+
+## CURRENT STATE
+Nodes (25):
+  aws_org: rel(0, 0) abs(0, 0) [1700x3990]
+  ai_account: rel(90, 1350) abs(90, 1350) [1520x2550] parent=aws_org
+  vpc_boundary: rel(730, 90) abs(820, 1440) [700x2370] parent=ai_account
+  execution_zone: rel(90, 870) abs(910, 2310) [520x630] parent=vpc_boundary
+  sagemaker: rel(310, 390) abs(1220, 2700) [120x150] parent=execution_zone
+  opensearch: rel(310, 90) abs(1220, 2400) [120x150] parent=execution_zone
+  data_zone: rel(90, 1650) abs(910, 3090) [520x630] parent=vpc_boundary
+  dynamodb: rel(310, 90) abs(1220, 3180) [120x150] parent=data_zone
+  bedrock: rel(90, 90) abs(1000, 2400) [120x150] parent=execution_zone
+  security_account: rel(590, 570) abs(590, 570) [520x630] parent=aws_org
+  cloudtrail: rel(90, 390) abs(680, 960) [120x150] parent=security_account
+  guardduty: rel(310, 90) abs(900, 660) [120x150] parent=security_account
+  security_hub: rel(90, 90) abs(680, 660) [120x150] parent=security_account
+  mgmt_account: rel(590, 90) abs(590, 90) [520x330] parent=aws_org
+  org_svc: rel(90, 90) abs(680, 180) [120x150] parent=mgmt_account
+  sso: rel(310, 90) abs(900, 180) [120x150] parent=mgmt_account
+  control_plane: rel(90, 90) abs(180, 1440) [520x330] parent=ai_account
+  iam_cp: rel(90, 90) abs(270, 1530) [120x150] parent=control_plane
+  kms_cp: rel(310, 90) abs(490, 1530) [120x150] parent=control_plane
+  connectivity_zone: rel(90, 90) abs(910, 1530) [520x630] parent=vpc_boundary
+  vpce_bedrock: rel(90, 90) abs(1000, 1620) [120x150] parent=connectivity_zone
+  vpce_sagemaker: rel(310, 90) abs(1220, 1620) [120x150] parent=connectivity_zone
+  vpce_s3: rel(90, 390) abs(1000, 1920) [120x150] parent=connectivity_zone
+  s3_training: rel(310, 390) abs(1220, 3480) [120x150] parent=data_zone
+  s3_models: rel(90, 90) abs(1000, 3180) [120x150] parent=data_zone
+
+Edges (11):
+  e1: mgmt_account -> ai_account
+  e2: security_account -> ai_account
+  e3: iam_cp -> execution_zone
+  e4: kms_cp -> data_zone
+  e5: vpce_bedrock -> bedrock
+  e6: vpce_sagemaker -> sagemaker
+  e7: vpce_s3 -> s3_training
+  e8: bedrock -> s3_models
+  e9: sagemaker -> s3_training
+  e10: opensearch -> dynamodb
+  e12: guardduty -> security_hub
+
+## VALIDATION SUMMARY
+Status: 0 errors, 6 warnings
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Modified: zero-trust-ai-factory.json
+
+**Changes:**
+- Updated node 's3_training'
+
+### Current State (25 nodes, 11 edges)
+
+**Root Nodes:**
+- aws_org: (0, 0) [1700x3990]
+
+**Child Nodes (relative → absolute):**
+In aws_org:
+  - ai_account: (90, 1350) → abs (90, 1350) [1520x2550]
+  - mgmt_account: (590, 90) → abs (590, 90) [520x330]
+  - security_account: (590, 570) → abs (590, 570) [520x630]
+In ai_account:
+  - control_plane: (90, 90) → abs (180, 1440) [520x330]
+  - vpc_boundary: (730, 90) → abs (820, 1440) [700x2370]
+In vpc_boundary:
+  - connectivity_zone: (90, 90) → abs (910, 1530) [520x630]
+  - execution_zone: (90, 870) → abs (910, 2310) [520x630]
+  - data_zone: (90, 1650) → abs (910, 3090) [520x630]
+In execution_zone:
+  - bedrock: (90, 90) → abs (1000, 2400)
+  - opensearch: (310, 90) → abs (1220, 2400)
+  - sagemaker: (310, 390) → abs (1220, 2700)
+In data_zone:
+  - s3_models: (90, 90) → abs (1000, 3180)
+  - dynamodb: (310, 90) → abs (1220, 3180)
+  - s3_training: (310, 390) → abs (1220, 3480)
+In security_account:
+  - security_hub: (90, 90) → abs (680, 660)
+  - cloudtrail: (90, 390) → abs (680, 960)
+  - guardduty: (310, 90) → abs (900, 660)
+In mgmt_account:
+  - org_svc: (90, 90) → abs (680, 180)
+  - sso: (310, 90) → abs (900, 180)
+In control_plane:
+  - iam_cp: (90, 90) → abs (270, 1530)
+  - kms_cp: (310, 90) → abs (490, 1530)
+In connectivity_zone:
+  - vpce_bedrock: (90, 90) → abs (1000, 1620)
+  - vpce_s3: (90, 390) → abs (1000, 1920)
+  - vpce_sagemaker: (310, 90) → abs (1220, 1620)
+
+**Edges:**
+- e1: mgmt_account → ai_account "Governs"
+- e2: security_account → ai_account "Monitors"
+- e3: iam_cp → execution_zone "Verify Identity"
+- e4: kms_cp → data_zone "Encrypt/Decrypt"
+- e5: vpce_bedrock → bedrock "Private API"
+- e6: vpce_sagemaker → sagemaker "Private API"
+- e7: vpce_s3 → s3_training "Private Access"
+- e8: bedrock → s3_models "Read Models"
+- e9: sagemaker → s3_training "Read Training Data"
+- e10: opensearch → dynamodb "Query Metadata"
+- e12: guardduty → security_hub "Alerts"
+
+---
+**Layout valid** — no errors
+
+
+✓ Saved to 'zero-trust-ai-factory.json' (6 issues to fix)
+```
+
+============================================================
+[2026-02-08T11:44:56.221Z] review_diagram
+
+## QUALITY REVIEW
+Score: 76/110 (69% — Fair)
+Complexity: complex with 25 nodes and 11 edges
+Target: 77/110 (70%)
+
+  Edge Straightness: 18/25 — 8/11 edges (73%) are perfectly straight (axis-aligned)
+  Edge Crossings: 3/15 — 9 crossings out of 11 edges (81.8% rate)
+  Edge-Node Overlap: 5/15 — 7 overlaps out of 11 edges (63.6% rate)
+  Container Correctness: 15/15 — All containers have children
+  Spacing Consistency: 15/15 — Excellent spacing consistency (σ < 22px)
+  Node/Container Overlap: 15/15 — No overlapping nodes or containers
+  Composition: 5/10 — Extreme aspect ratio 0.4:1 (-5 pts)
+
+Actionable Suggestions (7):
+  1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+  2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+  3. Edge 'vpce_s3' → 's3_training' ("Private Access") is diagonal. Move 'vpce_s3' to x=200 and 's3_training' to x=200 to align vertically.
+  4. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+  5. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+  6. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+  7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
+
+## RESPONSE SENT TO AGENT
+```
+## Diagram Quality Review: Zero Trust AI Factory on AWS
+
+**Score: 76/110 (69% — Fair)**
+
+**Complexity:** complex with 25 nodes and 11 edges
+**Target Score:** 77/110 (70%)
+
+| Check | Score | Reason | Weight |
+|-------|-------|--------|--------|
+| Edge Straightness | 18/25 | 8/11 edges (73%) are perfectly straight (axis-aligned) | 25% |
+| Edge Crossings | 3/15 | 9 crossings out of 11 edges (81.8% rate) | 15% |
+| Edge-Node Overlap | 5/15 | 7 overlaps out of 11 edges (63.6% rate) | 15% |
+| Container Correctness | 15/15 | All containers have children | 15% |
+| Spacing Consistency | 15/15 | Excellent spacing consistency (σ < 22px) | 15% |
+| Node/Container Overlap | 15/15 | No overlapping nodes or containers | 15% |
+| Composition | 5/10 | Extreme aspect ratio 0.4:1 (-5 pts) | 10% |
+
+### Actionable Suggestions (7)
+
+1. Edge 'iam_cp' → 'execution_zone' ("Verify Identity") is diagonal. Move 'iam_cp' to x=510 and 'execution_zone' to x=-330 to align vertically.
+2. Edge 'kms_cp' → 'data_zone' ("Encrypt/Decrypt") is diagonal. Move 'kms_cp' to x=620 and 'data_zone' to x=-220 to align vertically.
+3. Edge 'vpce_s3' → 's3_training' ("Private Access") is diagonal. Move 'vpce_s3' to x=200 and 's3_training' to x=200 to align vertically.
+4. Edge 'mgmt_account' → 'ai_account' crosses 'iam_cp' → 'execution_zone'. Rearrange nodes to eliminate this crossing.
+5. Edge 'mgmt_account' → 'ai_account' crosses 'kms_cp' → 'data_zone'. Rearrange nodes to eliminate this crossing.
+6. Edge 'mgmt_account' → 'ai_account' crosses 'guardduty' → 'security_hub'. Rearrange nodes to eliminate this crossing.
+7. Spacing is inconsistent: gaps range from 100px to 930px (CV=1.21). Aim for uniform spacing between siblings.
+
+**Action needed:** Score (76) is 1 points below target (77) for complex diagrams. Fix the top suggestions above before finalizing.
 
 ```
