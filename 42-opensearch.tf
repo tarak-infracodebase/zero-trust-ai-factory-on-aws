@@ -151,6 +151,17 @@ resource "aws_security_group" "opensearch" {
   }
 }
 
+# Security group rule: OpenSearch ingress from SageMaker (separate resource to avoid circular dependency)
+resource "aws_security_group_rule" "opensearch_from_sagemaker" {
+  type                     = "ingress"
+  from_port                = 443
+  to_port                  = 443
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.opensearch.id
+  source_security_group_id = aws_security_group.sagemaker.id
+  description              = "HTTPS from SageMaker (for RAG vector queries)"
+}
+
 # CloudWatch log groups for OpenSearch
 resource "aws_cloudwatch_log_group" "opensearch_audit" {
   name              = "/aws/opensearch/${local.name_prefix}/audit"

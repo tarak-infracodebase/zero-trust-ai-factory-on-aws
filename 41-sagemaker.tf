@@ -198,15 +198,6 @@ resource "aws_security_group" "sagemaker" {
     security_groups = [aws_security_group.vpc_endpoints.id]
   }
 
-  # Allow access to OpenSearch
-  egress {
-    description     = "HTTPS to OpenSearch"
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    security_groups = [aws_security_group.opensearch.id]
-  }
-
   # Allow internal communication
   ingress {
     description = "Internal communication"
@@ -227,6 +218,17 @@ resource "aws_security_group" "sagemaker" {
   tags = {
     Name = "${local.name_prefix}-sagemaker-sg"
   }
+}
+
+# Security group rule: SageMaker egress to OpenSearch (separate resource to avoid circular dependency)
+resource "aws_security_group_rule" "sagemaker_to_opensearch" {
+  type                     = "egress"
+  from_port                = 443
+  to_port                  = 443
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.sagemaker.id
+  source_security_group_id = aws_security_group.opensearch.id
+  description              = "HTTPS to OpenSearch"
 }
 
 # CloudWatch log group for SageMaker
