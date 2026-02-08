@@ -1,0 +1,122 @@
+Zero Trust AI Factory on AWS - Project Structure
+================================================
+
+/
+├── README.md                    # Main project overview
+├── .gitignore                   # Git ignore rules
+├── .checkov.yaml               # Checkov security scanner configuration
+│
+├── terraform/                   # Infrastructure as Code
+│   ├── .terraform.lock.hcl     # Terraform dependency lock file
+│   ├── terraform.tfvars.example # Example variables file
+│   │
+│   ├── 00-providers.tf         # AWS provider configuration
+│   ├── 00-terraform.tf         # Terraform settings & required providers
+│   ├── 01-data.tf              # Data sources
+│   ├── 02-locals.tf            # Local values
+│   ├── 03-variables.tf         # Input variables
+│   │
+│   ├── 10-network.tf           # VPC, subnets, security groups
+│   ├── 11-vpc-endpoints.tf     # VPC endpoints (Bedrock, SageMaker, S3, DynamoDB)
+│   │
+│   ├── 20-kms.tf               # KMS customer-managed keys
+│   │
+│   ├── 30-storage.tf           # S3 buckets, CloudTrail, GuardDuty
+│   ├── 31-dynamodb.tf          # DynamoDB tables
+│   │
+│   ├── 40-bedrock.tf           # Amazon Bedrock configuration
+│   ├── 41-sagemaker.tf         # SageMaker domain & security groups
+│   ├── 42-opensearch.tf        # OpenSearch cluster
+│   │
+│   ├── 50-security.tf          # Security Hub, CloudTrail, IAM policies
+│   │
+│   └── 99-outputs.tf           # Terraform outputs
+│
+├── docs/                        # Documentation
+│   ├── README.md                           # Detailed architecture overview
+│   ├── ZERO_TRUST_ARCHITECTURE.md          # Zero Trust design & principles (30+ pages)
+│   ├── ARCHITECTURE_LAYERS.md              # Layer-by-layer implementation guide
+│   ├── README_ARCHITECTURE.md              # Diagram-to-code alignment documentation
+│   ├── DIAGRAM_GUIDE.md                    # How to read architecture diagrams
+│   ├── DEPLOYMENT.md                       # Deployment instructions
+│   ├── QUICKSTART.md                       # Quick start guide
+│   ├── DIRECTORY_STRUCTURE.md              # File organization explanation
+│   ├── AZURE_TO_AWS_COMPARISON.md          # Azure vs AWS service mapping
+│   ├── SECURITY_SCORECARD_UPDATED.md       # Latest security assessment (100%)
+│   ├── SECURITY_SCAN_REPORT.md             # Security scan results
+│   ├── FINAL_SUMMARY.md                    # Project summary
+│   ├── tfsec-results.json                  # tfsec scan results
+│   ├── tfsec-full.txt                      # Detailed tfsec output
+│   └── checkov-*.txt                       # Checkov scan outputs
+│
+├── .infracodebase/              # Architecture Diagrams
+│   └── zero-trust-ai-factory.json          # Interactive architecture diagram
+│
+└── cloudformation/              # CloudFormation templates (if needed)
+
+Layer-Based File Organization (terraform/)
+==========================================
+
+00-09: Configuration Layer
+  - Terraform settings, providers, data sources, variables, locals
+
+10-19: Network Layer  
+  - VPC, subnets, security groups, VPC endpoints, routing
+
+20-29: Platform Layer
+  - KMS encryption, IAM roles, shared services
+
+30-39: Data Layer
+  - S3 storage, DynamoDB, backups, data services
+
+40-49: Application Layer
+  - Bedrock, SageMaker, OpenSearch, AI/ML services
+
+50-59: Security Layer
+  - Security Hub, CloudTrail, GuardDuty, compliance
+
+99: Outputs
+  - Terraform output values
+
+Documentation Organization (docs/)
+==================================
+
+Architecture Docs:
+  - ZERO_TRUST_ARCHITECTURE.md    # Comprehensive Zero Trust guide
+  - ARCHITECTURE_LAYERS.md         # Layer implementation details
+  - README_ARCHITECTURE.md         # Diagram-code alignment
+  - DIAGRAM_GUIDE.md               # Visual guide to diagrams
+
+Deployment Docs:
+  - DEPLOYMENT.md                  # Full deployment guide
+  - QUICKSTART.md                  # Quick start instructions
+  - DIRECTORY_STRUCTURE.md         # Project organization
+
+Reference Docs:
+  - AZURE_TO_AWS_COMPARISON.md     # Service migration guide
+  - SECURITY_SCORECARD_UPDATED.md  # Security assessment
+  - SECURITY_SCAN_REPORT.md        # Scan results
+
+Key Features
+============
+
+✓ Zero Trust Architecture (no internet access)
+✓ Private VPC with VPC endpoints only
+✓ Customer-managed KMS encryption
+✓ Multi-AZ high availability
+✓ Comprehensive audit logging
+✓ Threat detection (GuardDuty)
+✓ Compliance monitoring (Security Hub)
+✓ 100% security scan pass rate
+✓ Production-ready configuration
+✓ Enterprise-grade documentation
+
+Quick Start
+===========
+
+1. cd terraform
+2. terraform init
+3. terraform plan
+4. terraform apply
+
+See docs/DEPLOYMENT.md for detailed instructions.
