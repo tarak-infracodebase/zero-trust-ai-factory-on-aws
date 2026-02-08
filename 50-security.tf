@@ -1,6 +1,10 @@
 #==========================================
-# Security and Compliance
-# GuardDuty, Security Hub, CloudTrail
+# LAYER 5: SECURITY & OBSERVABILITY
+# Threat Detection, Compliance, Audit Logging
+#
+# Purpose: Monitor security posture and detect threats across all layers
+# Dependencies: All layers (monitors entire stack)
+# Services: CloudTrail, GuardDuty, Security Hub, CloudWatch Alarms
 #==========================================
 
 # AWS Security Hub for compliance monitoring

@@ -1,3 +1,8 @@
+#==========================================
+# CONFIGURATION: Terraform & Provider Versions
+# Defines required Terraform and provider versions
+#==========================================
+
 terraform {
   required_version = ">= 1.9.0"
 

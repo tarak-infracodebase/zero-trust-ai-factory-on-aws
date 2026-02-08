@@ -1,6 +1,10 @@
 #==========================================
-# Amazon Bedrock Configuration
-# Managed foundation models for generative AI
+# LAYER 4: APPLICATION SERVICES
+# Amazon Bedrock - Foundation Models
+#
+# Purpose: Access to managed foundation models (Claude, Titan, Llama)
+# Dependencies: Layer 3 (S3 buckets), Layer 2 (KMS, VPC endpoints), Layer 1 (VPC)
+# Models: Accessed via VPC endpoint (no internet)
 #==========================================
 
 # IAM role for Bedrock runtime access

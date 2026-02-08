@@ -1,6 +1,10 @@
 #==========================================
-# Amazon SageMaker Configuration
-# Model training, deployment, and MLOps
+# LAYER 4: APPLICATION SERVICES (continued)
+# Amazon SageMaker - ML Platform
+#
+# Purpose: Custom model training, deployment, and MLOps
+# Dependencies: Layer 3 (S3, DynamoDB), Layer 2 (KMS, IAM, VPC endpoints), Layer 1 (VPC)
+# Components: SageMaker Domain, IAM roles, CloudWatch logs
 #==========================================
 
 # SageMaker execution role

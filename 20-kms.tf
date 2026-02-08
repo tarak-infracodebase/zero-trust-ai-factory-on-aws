@@ -1,6 +1,10 @@
 #==========================================
-# Customer-Managed KMS Keys
-# All encryption keys in one place for lifecycle management
+# LAYER 2: PLATFORM SERVICES
+# Customer-Managed KMS Encryption Keys
+#
+# Purpose: Provide encryption infrastructure for all layers
+# Dependencies: None (independent platform service)
+# Keys: S3, DynamoDB, CloudWatch, OpenSearch, SageMaker, EBS
 #==========================================
 
 # KMS key for S3 encryption

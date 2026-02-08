@@ -1,6 +1,10 @@
 #==========================================
+# LAYER 3: DATA STORAGE
 # S3 Buckets - Zero Trust Configuration
-# All buckets: private, encrypted, versioned, logged
+#
+# Purpose: Secure object storage for AI/ML data
+# Dependencies: Layer 2 (KMS keys), Layer 1 (VPC endpoints)
+# Buckets: training data, processed data, AI models, logs
 #==========================================
 
 resource "random_id" "bucket_suffix" {

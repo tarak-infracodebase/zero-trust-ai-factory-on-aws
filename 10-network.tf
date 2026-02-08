@@ -1,5 +1,9 @@
 #==========================================
-# VPC and Network Infrastructure
+# LAYER 1: NETWORK FOUNDATION
+# VPC, Subnets, Security Groups, Flow Logs
+#
+# Purpose: Establish secure network boundaries
+# Dependencies: None (foundation layer)
 #==========================================
 
 resource "aws_vpc" "main" {

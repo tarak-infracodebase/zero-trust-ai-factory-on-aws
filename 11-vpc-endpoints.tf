@@ -1,6 +1,9 @@
 #==========================================
-# VPC Endpoints (AWS PrivateLink)
-# Private connectivity to AWS services - no internet required
+# LAYER 1: NETWORK FOUNDATION (continued)
+# VPC Endpoints - Private AWS Service Connectivity
+#
+# Purpose: Enable private access to AWS services (no internet)
+# Dependencies: Layer 1 (VPC, subnets, security groups)
 #==========================================
 
 # S3 Gateway Endpoint (free, for S3 access)

@@ -1,6 +1,10 @@
 #==========================================
-# DynamoDB Tables - Zero Trust Configuration
-# Encrypted, point-in-time recovery, private access only
+# LAYER 3: DATA STORAGE (continued)
+# DynamoDB Tables - NoSQL Database
+#
+# Purpose: Store AI metadata, training jobs, inference logs
+# Dependencies: Layer 2 (KMS keys), Layer 1 (VPC endpoints)
+# Tables: ai_metadata, training_jobs, inference_logs
 #==========================================
 
 resource "aws_dynamodb_table" "ai_metadata" {

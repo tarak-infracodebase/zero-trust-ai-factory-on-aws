@@ -10,7 +10,7 @@
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/region.png",
       "type": "container",
       "width": 1520,
-      "height": 990
+      "height": 992
     },
     {
       "id": "vpc",
@@ -21,7 +21,7 @@
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/vpc.png",
       "type": "container",
       "width": 1340,
-      "height": 810,
+      "height": 812,
       "parentId": "region"
     },
     {
@@ -45,7 +45,7 @@
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/private-subnet.png",
       "type": "container",
       "width": 520,
-      "height": 630,
+      "height": 632,
       "parentId": "vpc"
     },
     {
@@ -85,8 +85,8 @@
     {
       "id": "vpc_endpoint_dynamodb",
       "label": "DynamoDB Endpoint",
-      "x": 135,
-      "y": 390,
+      "x": 144,
+      "y": 392,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/privatelink.png",
       "parentId": "endpoint_subnet"
     },

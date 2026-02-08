@@ -1,6 +1,10 @@
 #==========================================
-# Amazon OpenSearch Service
-# Vector search for embeddings and semantic search
+# LAYER 4: APPLICATION SERVICES (continued)
+# Amazon OpenSearch - Vector Search
+#
+# Purpose: Vector search for AI embeddings and semantic search
+# Dependencies: Layer 2 (KMS, IAM), Layer 1 (VPC, subnets, security groups)
+# Features: 3-node cluster, fine-grained access control, audit logging
 #==========================================
 
 resource "aws_opensearch_domain" "ai_search" {
